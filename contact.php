@@ -54,7 +54,7 @@ include 'includes/header.php';
                             </div>
                             <div>
                                 <h4 class="fw-bold h6 mb-1 text-dark">Phone</h4>
-                                <p class="text-muted small mb-0">+91 8865944833 (Mon - Sat, 9am - 6pm)</p>
+                                <p class="text-muted small mb-0">+91 8057750966 / +91 8865944833 (Mon - Sat, 9am - 6pm)</p>
                             </div>
                         </div>
                         <div class="d-flex align-items-center gap-4 p-4 bg-white rounded-4 shadow-sm border-start border-accent border-4 hover-translate-up transition-transform">

@@ -140,53 +140,64 @@ $razorpayKeyId = "rzp_test_BhavikaWelfareKey";
                                 </form>
                             </div>
 
-                            <!-- TAB 2: Direct Bank & UPI QR -->
+                            <!-- TAB 2: Direct Bank Transfer & Official Details -->
                             <div class="tab-pane fade" id="bank-panel" role="tabpanel">
-                                <div class="p-4 rounded-4 mb-4" style="background: rgba(18, 161, 80, 0.03); border: 1px solid rgba(18, 161, 80, 0.08);">
-                                    <h5 class="fw-bold text-primary mb-4 d-flex align-items-center gap-2">
-                                        <i class="fa-solid fa-building-columns"></i> State Bank of India
-                                    </h5>
+                                <div class="p-4 rounded-4 mb-4 bg-white border border-primary border-opacity-25 shadow-sm">
+                                    <div class="d-flex align-items-center justify-content-between mb-4 pb-2 border-bottom">
+                                        <h5 class="fw-bold text-primary mb-0 d-flex align-items-center gap-2">
+                                            <i class="fa-solid fa-building-columns text-primary"></i> IndusInd Bank Details
+                                        </h5>
+                                        <span class="badge bg-success bg-opacity-10 text-success fw-bold px-3 py-1 rounded-pill">Verified Account</span>
+                                    </div>
+
                                     <div class="d-flex flex-column gap-3" style="font-size: 0.95rem;">
-                                        <div class="d-flex justify-content-between border-bottom pb-2">
+                                        <div class="d-flex justify-content-between align-items-center border-bottom pb-2">
                                             <span class="text-muted">Account Name</span>
                                             <strong class="text-dark">Bhavika Welfare Foundation</strong>
                                         </div>
-                                        <div class="d-flex justify-content-between border-bottom pb-2">
+                                        <div class="d-flex justify-content-between align-items-center border-bottom pb-2">
                                             <span class="text-muted">Bank Name</span>
-                                            <strong class="text-dark">State Bank of India</strong>
+                                            <strong class="text-dark">IndusInd Bank</strong>
                                         </div>
-                                        <div class="d-flex justify-content-between border-bottom pb-2">
+                                        <div class="d-flex justify-content-between align-items-center border-bottom pb-2">
+                                            <span class="text-muted">Branch</span>
+                                            <strong class="text-dark">Haldwani, Uttarakhand</strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center border-bottom pb-2">
                                             <span class="text-muted">Account Number</span>
-                                            <strong class="text-dark" style="letter-spacing: 1px;">45678901234</strong>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <strong class="text-dark fs-6" style="letter-spacing: 1px;" id="accNumText">151165289952</strong>
+                                                <button type="button" class="btn btn-sm btn-light border px-2 py-0" onclick="copyToClipboard('151165289952', 'Account Number copied!')"><i class="fa-regular fa-copy"></i> Copy</button>
+                                            </div>
                                         </div>
-                                        <div class="d-flex justify-content-between border-bottom pb-2">
+                                        <div class="d-flex justify-content-between align-items-center border-bottom pb-2">
                                             <span class="text-muted">IFSC Code</span>
-                                            <strong class="text-dark" style="letter-spacing: 1px;">SBIN0001234</strong>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <strong class="text-dark fs-6" style="letter-spacing: 1px;" id="ifscText">INDB000B27</strong>
+                                                <button type="button" class="btn btn-sm btn-light border px-2 py-0" onclick="copyToClipboard('INDB000B27', 'IFSC Code copied!')"><i class="fa-regular fa-copy"></i> Copy</button>
+                                            </div>
                                         </div>
-                                        <div class="d-flex justify-content-between">
-                                            <span class="text-muted">Account Type</span>
-                                            <strong class="text-dark">Current Account</strong>
+                                        <div class="d-flex justify-content-between align-items-center border-bottom pb-2">
+                                            <span class="text-muted">Organization Type</span>
+                                            <strong class="text-dark">Social & Skill Development NGO</strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="text-muted">Official Mobile</span>
+                                            <strong class="text-dark">+91 8057750966 / 8865944833</strong>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="p-4 rounded-4" style="background: rgba(255, 90, 95, 0.03); border: 1px solid rgba(255, 90, 95, 0.08);">
-                                    <h5 class="fw-bold text-accent mb-3 d-flex align-items-center gap-2">
-                                        <i class="fa-solid fa-qrcode"></i> UPI Scan & Pay
-                                    </h5>
-                                    <div class="row align-items-center">
-                                        <div class="col-md-7">
-                                            <p class="text-muted small mb-3">Scan this QR code using GPay, PhonePe, Paytm, or BHIM.</p>
-                                            <div class="d-flex align-items-center gap-2 border p-2 rounded bg-white">
-                                                <span class="text-muted small">UPI ID:</span>
-                                                <strong class="text-dark small" style="user-select: all;">bhavikawelfarefoundation@upi</strong>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-5 text-center mt-3 mt-md-0">
-                                            <div class="d-inline-block p-2 bg-white rounded shadow-sm border">
-                                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=bhavikawelfarefoundation@upi%26pn=Bhavika%20Welfare%20Foundation%26cu=INR" alt="UPI QR Code" style="width: 130px; height: 130px;" class="img-fluid">
-                                            </div>
-                                        </div>
+                                <!-- Official Bank Details Poster Download Card -->
+                                <div class="p-4 rounded-4 bg-light border text-center">
+                                    <h6 class="fw-bold text-dark mb-3"><i class="fa-solid fa-file-image text-primary me-2"></i> Official Foundation Bank Details Poster</h6>
+                                    <a href="images/bank_details_poster.jpg" target="_blank" class="d-inline-block position-relative mb-3 rounded-3 overflow-hidden border shadow-sm hover-translate-up transition-transform" style="max-width: 220px;">
+                                        <img src="images/bank_details_poster.jpg" alt="Bhavika Welfare Foundation Official Bank Details Poster" class="img-fluid">
+                                    </a>
+                                    <div>
+                                        <a href="images/bank_details_poster.jpg" download="Bhavika_Welfare_Foundation_Bank_Details.jpg" class="btn btn-sm btn-pill btn-pill-outline-primary px-3">
+                                            <i class="fa-solid fa-download me-1.5"></i> Download Official Bank Card
+                                        </a>
                                     </div>
                                 </div>
                             </div>
@@ -377,6 +388,28 @@ $razorpayKeyId = "rzp_test_BhavikaWelfareKey";
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = originalBtnText;
             }
+        }
+
+        function copyToClipboard(text, successMsg) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(function() {
+                    alert(successMsg || 'Copied to clipboard!');
+                }).catch(function() {
+                    fallbackCopy(text, successMsg);
+                });
+            } else {
+                fallbackCopy(text, successMsg);
+            }
+        }
+
+        function fallbackCopy(text, successMsg) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            alert(successMsg || 'Copied to clipboard!');
         }
     </script>
 

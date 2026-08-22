@@ -50,7 +50,7 @@
                         </li>
                         <li class="d-flex align-items-start text-start gap-3">
                             <i class="fa-solid fa-phone text-primary mt-1"></i> 
-                            <span>+91 8865944833</span>
+                            <span>+91 8057750966 / 8865944833</span>
                         </li>
                         <li class="d-flex align-items-start text-start gap-3">
                             <i class="fa-solid fa-envelope text-primary mt-1"></i> 
