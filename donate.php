@@ -173,8 +173,8 @@ $razorpayKeyId = "rzp_test_BhavikaWelfareKey";
                                         <div class="d-flex justify-content-between align-items-center border-bottom pb-2">
                                             <span class="text-muted">IFSC Code</span>
                                             <div class="d-flex align-items-center gap-2">
-                                                <strong class="text-dark fs-6" style="letter-spacing: 1px;" id="ifscText">INDB000B27</strong>
-                                                <button type="button" class="btn btn-sm btn-light border px-2 py-0" onclick="copyToClipboard('INDB000B27', 'IFSC Code copied!')"><i class="fa-regular fa-copy"></i> Copy</button>
+                                                <strong class="text-dark fs-6" style="letter-spacing: 1px;" id="ifscText">INDB0000827</strong>
+                                                <button type="button" class="btn btn-sm btn-light border px-2 py-0" onclick="copyToClipboard('INDB0000827', 'IFSC Code copied!')"><i class="fa-regular fa-copy"></i> Copy</button>
                                             </div>
                                         </div>
                                         <div class="d-flex justify-content-between align-items-center border-bottom pb-2">
