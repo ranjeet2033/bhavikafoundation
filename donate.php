@@ -161,7 +161,11 @@ $razorpayKeyId = "rzp_test_BhavikaWelfareKey";
                                         </div>
                                         <div class="d-flex justify-content-between align-items-center border-bottom pb-2">
                                             <span class="text-muted">Branch</span>
-                                            <strong class="text-dark">Haldwani, Uttarakhand</strong>
+                                            <strong class="text-dark text-end">Haldwani Branch (Bhotia Parao)</strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center border-bottom pb-2">
+                                            <span class="text-muted">Account Type</span>
+                                            <strong class="text-dark">Savings Account (TASC Regular)</strong>
                                         </div>
                                         <div class="d-flex justify-content-between align-items-center border-bottom pb-2">
                                             <span class="text-muted">Account Number</span>
@@ -178,6 +182,17 @@ $razorpayKeyId = "rzp_test_BhavikaWelfareKey";
                                             </div>
                                         </div>
                                         <div class="d-flex justify-content-between align-items-center border-bottom pb-2">
+                                            <span class="text-muted">MICR Code</span>
+                                            <strong class="text-dark">263234002</strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center border-bottom pb-2">
+                                            <span class="text-muted">UPI ID</span>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <strong class="text-dark fs-6" id="upiIdText">pos.5389120@indus</strong>
+                                                <button type="button" class="btn btn-sm btn-light border px-2 py-0" onclick="copyToClipboard('pos.5389120@indus', 'UPI ID copied!')"><i class="fa-regular fa-copy"></i> Copy</button>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center border-bottom pb-2">
                                             <span class="text-muted">Organization Type</span>
                                             <strong class="text-dark">Social & Skill Development NGO</strong>
                                         </div>
@@ -188,15 +203,15 @@ $razorpayKeyId = "rzp_test_BhavikaWelfareKey";
                                     </div>
                                 </div>
 
-                                <!-- Official Bank Details Poster Download Card -->
+                                <!-- Official Foundation Scan & Pay UPI QR Code -->
                                 <div class="p-4 rounded-4 bg-light border text-center">
-                                    <h6 class="fw-bold text-dark mb-3"><i class="fa-solid fa-file-image text-primary me-2"></i> Official Foundation Bank Details Poster</h6>
-                                    <a href="images/bank_details_poster.jpg" target="_blank" class="d-inline-block position-relative mb-3 rounded-3 overflow-hidden border shadow-sm hover-translate-up transition-transform" style="max-width: 220px;">
-                                        <img src="images/bank_details_poster.jpg" alt="Bhavika Welfare Foundation Official Bank Details Poster" class="img-fluid">
+                                    <h6 class="fw-bold text-dark mb-3"><i class="fa-solid fa-qrcode text-primary me-2"></i> Official Foundation Scan & Pay UPI QR</h6>
+                                    <a href="images/indusind_upi_qr.jpg" target="_blank" class="d-inline-block position-relative mb-3 rounded-3 overflow-hidden border shadow-sm hover-translate-up transition-transform" style="max-width: 250px;">
+                                        <img src="images/indusind_upi_qr.jpg" alt="Bhavika Welfare Foundation Official UPI QR Code" class="img-fluid">
                                     </a>
                                     <div>
-                                        <a href="images/bank_details_poster.jpg" download="Bhavika_Welfare_Foundation_Bank_Details.jpg" class="btn btn-sm btn-pill btn-pill-outline-primary px-3">
-                                            <i class="fa-solid fa-download me-1.5"></i> Download Official Bank Card
+                                        <a href="images/indusind_upi_qr.jpg" download="Bhavika_Welfare_Foundation_UPI_QR.jpg" class="btn btn-sm btn-pill btn-pill-outline-primary px-3">
+                                            <i class="fa-solid fa-download me-1.5"></i> Download Official UPI QR
                                         </a>
                                     </div>
                                 </div>
