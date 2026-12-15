@@ -52,7 +52,7 @@ include 'includes/header.php';
                 <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
                     <div class="position-relative px-2">
                         <div class="image-offset-wrapper">
-                            <img src="images/hero_empowerment.png" class="img-fluid w-100 rounded-4 shadow-lg" style="height: 440px; object-fit: cover;" alt="Women Empowerment Training">
+                            <img src="images/foundation_team_group.jpg" class="img-fluid w-100 rounded-4 shadow-lg" style="height: 440px; object-fit: cover; object-position: center top;" alt="Bhavika Welfare Foundation Team and Launch">
                             <!-- Floating Card -->
                             <div class="glass-badge position-absolute bottom-0 start-0 m-4 p-3 d-flex align-items-center gap-3 border-radius-md" style="border-radius: var(--radius-md);">
                                 <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center text-white" style="width: 44px; height: 44px;">
@@ -175,6 +175,47 @@ include 'includes/header.php';
                         </p>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fieldwork & Community Moments Section -->
+    <section class="section-padding bg-canvas border-top">
+        <div class="container">
+            <div class="text-center mb-5 pb-2" data-aos="fade-up">
+                <span class="eyebrow-tag mx-auto d-table mb-3">On The Ground</span>
+                <h2 class="fw-bold">Fieldwork &amp; Community Moments</h2>
+                <p class="text-muted mx-auto mt-2" style="max-width: 600px;">From center inaugurations to elderly care and medical aid visits, every initiative is driven by direct community connection.</p>
+            </div>
+
+            <?php
+            $aboutHighlights = [
+                ['src' => 'images/foundation_ribbon_cutting.jpg', 'title' => 'Center Inauguration', 'desc' => 'Opening our doors to community welfare'],
+                ['src' => 'images/foundation_welcome_bouquet.jpg', 'title' => 'Welcoming Guests', 'desc' => 'Building partnerships for social impact'],
+                ['src' => 'images/vriddha_ashram_gathering.jpg', 'title' => 'Elderly Care Drives', 'desc' => 'Sharing warmth at Vriddha Ashram'],
+                ['src' => 'images/medical_aid_home_visit_2.jpg', 'title' => 'Medical Relief Visits', 'desc' => 'Standing with families in need'],
+            ];
+            ?>
+            <div class="row g-4" data-aos="fade-up" data-aos-delay="100">
+                <?php foreach ($aboutHighlights as $highlight): ?>
+                <div class="col-sm-6 col-lg-3">
+                    <a href="gallery.php" class="text-decoration-none d-block h-100">
+                        <div class="card h-100 border-0 rounded-4 shadow-sm overflow-hidden transition-all hover-translate-up bg-white">
+                            <img src="<?php echo htmlspecialchars($highlight['src']); ?>" class="card-img-top object-fit-cover" style="height: 220px; object-position: top center;" alt="<?php echo htmlspecialchars($highlight['title']); ?>">
+                            <div class="card-body p-3 text-center">
+                                <h5 class="fw-bold h6 text-dark mb-1"><?php echo htmlspecialchars($highlight['title']); ?></h5>
+                                <p class="text-muted small mb-0"><?php echo htmlspecialchars($highlight['desc']); ?></p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <?php endforeach; ?>
+            </div>
+
+            <div class="text-center mt-5" data-aos="fade-up">
+                <a href="gallery.php" class="btn btn-pill btn-pill-primary px-5">
+                    Explore Full Gallery <i class="fa-solid fa-images ms-2"></i>
+                </a>
             </div>
         </div>
     </section>

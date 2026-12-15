@@ -18,7 +18,7 @@ include 'includes/header.php';
             
             <!-- Slide 1: Mission & Education -->
             <div class="carousel-item active">
-                <div class="carousel-img-wrap" style="background-image: linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.75)), url('images/banner_shg_mission.png');"></div>
+                <div class="carousel-img-wrap" style="background-image: linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.75)), url('images/foundation_team_group.jpg'); background-position: center 25%;"></div>
                 <div class="carousel-caption-custom container">
                     <div class="row w-100 justify-content-center">
                         <div class="col-lg-10 col-xl-8 text-center" data-aos="fade-up" data-aos-duration="1000">
@@ -36,7 +36,7 @@ include 'includes/header.php';
 
             <!-- Slide 2: Women Empowerment -->
             <div class="carousel-item">
-                <div class="carousel-img-wrap" style="background-image: linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.75)), url('images/banner_shg_empowerment.png');"></div>
+                <div class="carousel-img-wrap" style="background-image: linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.75)), url('images/foundation_welcome_bouquet.jpg'); background-position: center 20%;"></div>
                 <div class="carousel-caption-custom container">
                     <div class="row w-100 justify-content-center">
                         <div class="col-lg-10 col-xl-8 text-center">
@@ -54,13 +54,13 @@ include 'includes/header.php';
 
             <!-- Slide 3: Healthcare & Welfare -->
             <div class="carousel-item">
-                <div class="carousel-img-wrap" style="background-image: linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.75)), url('images/banner_shg_support.png');"></div>
+                <div class="carousel-img-wrap" style="background-image: linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.75)), url('images/vriddha_ashram_gathering.jpg'); background-position: center center;"></div>
                 <div class="carousel-caption-custom container">
                     <div class="row w-100 justify-content-center">
                         <div class="col-lg-10 col-xl-8 text-center">
-                            <span class="badge bg-danger text-white rounded-pill px-4 py-2 mb-3 fw-bold text-uppercase fs-7 tracking-wider shadow"><i class="fa-solid fa-shield-heart me-2"></i> Healthcare & Welfare</span>
+                            <span class="badge bg-danger text-white rounded-pill px-4 py-2 mb-3 fw-bold text-uppercase fs-7 tracking-wider shadow"><i class="fa-solid fa-shield-heart me-2"></i> Healthcare & Elderly Care</span>
                             <h1 class="display-4 text-white fw-extrabold mb-4 font-heading text-gradient-light">Quality Healthcare & Community Welfare</h1>
-                            <p class="lead text-light-50 mb-5 text-shadow-sm fs-5">Organizing rural medical camps and providing essential healthcare assistance to underprivileged communities.</p>
+                            <p class="lead text-light-50 mb-5 text-shadow-sm fs-5">Organizing rural medical camps, elderly care drives, and providing essential healthcare assistance to underprivileged communities.</p>
                             <div class="d-flex flex-wrap justify-content-center gap-3">
                                 <a href="donate.php" class="btn btn-pill btn-pill-accent btn-lg shadow-lg"><i class="fa-solid fa-heart me-2"></i> Donate Now</a>
                                 <a href="about.php" class="btn btn-pill btn-pill-outline-light btn-lg"><i class="fa-solid fa-circle-info me-2"></i> About Us</a>
@@ -90,7 +90,7 @@ include 'includes/header.php';
 
             <!-- Slide 5: Youth & Relief Services -->
             <div class="carousel-item">
-                <div class="carousel-img-wrap" style="background-image: linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.75)), url('images/banner_shg_employment.png');"></div>
+                <div class="carousel-img-wrap" style="background-image: linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.75)), url('images/foundation_ribbon_cutting.jpg'); background-position: center 20%;"></div>
                 <div class="carousel-caption-custom container">
                     <div class="row w-100 justify-content-center">
                         <div class="col-lg-10 col-xl-8 text-center">
@@ -483,7 +483,7 @@ include 'includes/header.php';
                 <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
                     <div class="position-relative">
                         <div class="image-offset-wrapper">
-                            <img src="images/hero_education.png" class="img-fluid rounded-4 shadow-lg w-100" style="border-radius: var(--radius-lg) !important;" alt="Sponsor class smart learning">
+                            <img src="images/elders_blessing_volunteer.jpg" class="img-fluid rounded-4 shadow-lg w-100" style="height: 460px; object-fit: cover; object-position: top center; border-radius: var(--radius-lg) !important;" alt="Elderly Care and Blessings at Vriddha Ashram">
                             <!-- Floating Card -->
                             <div class="position-absolute bottom-0 start-0 translate-middle-y ms-n4 d-none d-md-block">
                                 <div class="glass-panel p-4 text-center d-flex flex-column align-items-center justify-content-center shadow-lg border border-white border-opacity-30" style="border-radius: var(--radius-md); min-width: 160px; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px);">
@@ -530,50 +530,35 @@ include 'includes/header.php';
             <div class="text-center mb-5 pb-2" data-aos="fade-up">
                 <span class="eyebrow-tag">Moments of Impact</span>
                 <h2>Moments of Impact (Gallery)</h2>
-                <p class="text-muted mx-auto mt-2" style="max-width: 600px;">A glimpse into the daily operations and active training batches across our rural empowerment centers.</p>
+                <p class="text-muted mx-auto mt-2" style="max-width: 600px;">Real moments from our center inauguration, Vriddha Ashram visits, and grassroots medical relief outreach.</p>
             </div>
             
+            <?php
+            $homeGallery = [
+                ['src' => 'images/foundation_ribbon_cutting.jpg', 'title' => 'Center Inauguration', 'subtitle' => 'Ribbon-cutting launch ceremony'],
+                ['src' => 'images/foundation_team_group.jpg', 'title' => 'Foundation Team', 'subtitle' => 'Leadership & community unity'],
+                ['src' => 'images/foundation_welcome_bouquet.jpg', 'title' => 'Honoring Dignitaries', 'subtitle' => 'Welcoming guests to our mission'],
+                ['src' => 'images/vriddha_ashram_gathering.jpg', 'title' => 'Vriddha Ashram Visit', 'subtitle' => 'Elderly care & companionship'],
+                ['src' => 'images/elders_blessing_volunteer.jpg', 'title' => 'Blessings & Warmth', 'subtitle' => 'Shawl distribution & senior care'],
+                ['src' => 'images/elders_sweets_distribution.jpg', 'title' => 'Sharing Joy', 'subtitle' => 'Sweets & snacks for elders'],
+                ['src' => 'images/medical_aid_home_visit_1.jpg', 'title' => 'Medical Relief Outreach', 'subtitle' => 'Supporting child healthcare needs'],
+                ['src' => 'images/medical_aid_dressing_care.jpg', 'title' => 'Grassroots Care', 'subtitle' => 'Post-treatment home assistance'],
+            ];
+            ?>
             <div class="row g-4" data-aos="fade-up" data-aos-delay="100">
-                <!-- Gallery Item 1 -->
+                <?php foreach ($homeGallery as $item): ?>
                 <div class="col-sm-6 col-lg-3">
-                    <div class="gallery-item-home rounded-4 overflow-hidden position-relative shadow-sm">
-                        <img src="images/training_tailoring_1781940867813.png" class="w-100 h-100 object-fit-cover" style="min-height: 280px;" alt="Tailoring Classes">
-                        <div class="gallery-item-home-overlay d-flex flex-column justify-content-end p-4">
-                            <h5 class="text-white fw-bold mb-1" style="font-size: 1.1rem;">Tailoring Batch</h5>
-                            <p class="text-white-50 small mb-0">Self-employment preparation</p>
+                    <a href="gallery.php" class="text-decoration-none d-block">
+                        <div class="gallery-item-home rounded-4 overflow-hidden position-relative shadow-sm">
+                            <img src="<?php echo htmlspecialchars($item['src']); ?>" class="w-100 h-100 object-fit-cover" style="min-height: 280px; object-position: top center;" alt="<?php echo htmlspecialchars($item['title']); ?>">
+                            <div class="gallery-item-home-overlay d-flex flex-column justify-content-end p-4">
+                                <h5 class="text-white fw-bold mb-1" style="font-size: 1.1rem;"><?php echo htmlspecialchars($item['title']); ?></h5>
+                                <p class="text-white-50 small mb-0"><?php echo htmlspecialchars($item['subtitle']); ?></p>
+                            </div>
                         </div>
-                    </div>
+                    </a>
                 </div>
-                <!-- Gallery Item 2 -->
-                <div class="col-sm-6 col-lg-3">
-                    <div class="gallery-item-home rounded-4 overflow-hidden position-relative shadow-sm">
-                        <img src="images/training_computer_1781940894876.png" class="w-100 h-100 object-fit-cover" style="min-height: 280px;" alt="Computer Lab">
-                        <div class="gallery-item-home-overlay d-flex flex-column justify-content-end p-4">
-                            <h5 class="text-white fw-bold mb-1" style="font-size: 1.1rem;">Digital Smart Lab</h5>
-                            <p class="text-white-50 small mb-0">Computer literacy program</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Gallery Item 3 -->
-                <div class="col-sm-6 col-lg-3">
-                    <div class="gallery-item-home rounded-4 overflow-hidden position-relative shadow-sm">
-                        <img src="images/employment_pickle_1781940982237.png" class="w-100 h-100 object-fit-cover" style="min-height: 280px;" alt="Pickle Making">
-                        <div class="gallery-item-home-overlay d-flex flex-column justify-content-end p-4">
-                            <h5 class="text-white fw-bold mb-1" style="font-size: 1.1rem;">Pickle Production</h5>
-                            <p class="text-white-50 small mb-0">Micro-livelihood training</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Gallery Item 4 -->
-                <div class="col-sm-6 col-lg-3">
-                    <div class="gallery-item-home rounded-4 overflow-hidden position-relative shadow-sm">
-                        <img src="images/loan_group_1781940949765.png" class="w-100 h-100 object-fit-cover" style="min-height: 280px;" alt="Group Meeting">
-                        <div class="gallery-item-home-overlay d-flex flex-column justify-content-end p-4">
-                            <h5 class="text-white fw-bold mb-1" style="font-size: 1.1rem;">Group Loans</h5>
-                            <p class="text-white-50 small mb-0">Self-help group support</p>
-                        </div>
-                    </div>
-                </div>
+                <?php endforeach; ?>
             </div>
             
             <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="200">
