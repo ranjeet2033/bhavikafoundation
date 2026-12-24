@@ -35,7 +35,7 @@ $careerGroup = ['career', 'volunteer', 'hr-administration', 'document-verificati
     <!-- AOS.js CSS -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css?v=2.0.3">
+    <link rel="stylesheet" href="css/style.css?v=2.0.4">
     <?php if (isset($extraHead)) echo $extraHead; ?>
 </head>
 <body class="<?php echo e($bodyClass ?? 'bg-canvas'); ?>">
@@ -114,10 +114,10 @@ $careerGroup = ['career', 'volunteer', 'hr-administration', 'document-verificati
                             About
                         </a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="about.php">About Us</a></li>
-                            <li><a class="dropdown-item" href="vision-mission.php">Vision &amp; Mission</a></li>
-                            <li><a class="dropdown-item" href="team.php">Board of Directors</a></li>
-                            <li><a class="dropdown-item" href="company-documents.php">Company Documents</a></li>
+                            <li><a class="dropdown-item <?php echo ($activePage === 'about') ? 'active' : ''; ?>" href="about.php"><span class="sub-icon"><i class="fa-solid fa-building-ngo"></i></span><span>About Us</span></a></li>
+                            <li><a class="dropdown-item <?php echo ($activePage === 'vision-mission') ? 'active' : ''; ?>" href="vision-mission.php"><span class="sub-icon"><i class="fa-solid fa-bullseye"></i></span><span>Vision &amp; Mission</span></a></li>
+                            <li><a class="dropdown-item <?php echo ($activePage === 'team') ? 'active' : ''; ?>" href="team.php"><span class="sub-icon"><i class="fa-solid fa-user-tie"></i></span><span>Board of Directors</span></a></li>
+                            <li><a class="dropdown-item <?php echo ($activePage === 'company-documents') ? 'active' : ''; ?>" href="company-documents.php"><span class="sub-icon"><i class="fa-solid fa-folder-open"></i></span><span>Company Documents</span></a></li>
                         </ul>
                     </li>
 
@@ -126,14 +126,14 @@ $careerGroup = ['career', 'volunteer', 'hr-administration', 'document-verificati
                             Our Work
                         </a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="programs.php">Our Work Overview</a></li>
-                            <li><a class="dropdown-item" href="healthcare.php">Healthcare</a></li>
-                            <li><a class="dropdown-item" href="education.php">Education</a></li>
-                            <li><a class="dropdown-item" href="women-empowerment.php">Women Empowerment</a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="projects.php">Projects &amp; Activities</a></li>
-                            <li><a class="dropdown-item" href="gallery.php">Gallery</a></li>
-                            <li><a class="dropdown-item" href="news.php">News &amp; Updates</a></li>
+                            <li><a class="dropdown-item <?php echo ($activePage === 'programs') ? 'active' : ''; ?>" href="programs.php"><span class="sub-icon"><i class="fa-solid fa-compass"></i></span><span>Our Work Overview</span></a></li>
+                            <li><a class="dropdown-item <?php echo ($activePage === 'healthcare') ? 'active' : ''; ?>" href="healthcare.php"><span class="sub-icon"><i class="fa-solid fa-heart-pulse"></i></span><span>Healthcare</span></a></li>
+                            <li><a class="dropdown-item <?php echo ($activePage === 'education') ? 'active' : ''; ?>" href="education.php"><span class="sub-icon"><i class="fa-solid fa-book-open"></i></span><span>Education</span></a></li>
+                            <li><a class="dropdown-item <?php echo ($activePage === 'women-empowerment') ? 'active' : ''; ?>" href="women-empowerment.php"><span class="sub-icon"><i class="fa-solid fa-venus"></i></span><span>Women Empowerment</span></a></li>
+                            <li><hr class="dropdown-divider my-2"></li>
+                            <li><a class="dropdown-item <?php echo ($activePage === 'projects') ? 'active' : ''; ?>" href="projects.php"><span class="sub-icon"><i class="fa-solid fa-diagram-project"></i></span><span>Projects &amp; Activities</span></a></li>
+                            <li><a class="dropdown-item <?php echo ($activePage === 'gallery') ? 'active' : ''; ?>" href="gallery.php"><span class="sub-icon"><i class="fa-solid fa-images"></i></span><span>Gallery</span></a></li>
+                            <li><a class="dropdown-item <?php echo ($activePage === 'news') ? 'active' : ''; ?>" href="news.php"><span class="sub-icon"><i class="fa-solid fa-newspaper"></i></span><span>News &amp; Updates</span></a></li>
                         </ul>
                     </li>
 
@@ -142,9 +142,9 @@ $careerGroup = ['career', 'volunteer', 'hr-administration', 'document-verificati
                             CSR &amp; Funding
                         </a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="csr-funding.php">CSR &amp; Funding</a></li>
-                            <li><a class="dropdown-item" href="csr-partnership.php">CSR Partnership</a></li>
-                            <li><a class="dropdown-item" href="donate.php">Online Donation &amp; Bank Details</a></li>
+                            <li><a class="dropdown-item <?php echo ($activePage === 'csr-funding') ? 'active' : ''; ?>" href="csr-funding.php"><span class="sub-icon"><i class="fa-solid fa-hand-holding-dollar"></i></span><span>CSR &amp; Funding</span></a></li>
+                            <li><a class="dropdown-item <?php echo ($activePage === 'csr-partnership') ? 'active' : ''; ?>" href="csr-partnership.php"><span class="sub-icon"><i class="fa-solid fa-handshake"></i></span><span>CSR Partnership</span></a></li>
+                            <li><a class="dropdown-item <?php echo ($activePage === 'donate') ? 'active' : ''; ?>" href="donate.php"><span class="sub-icon"><i class="fa-solid fa-heart"></i></span><span>Online Donation &amp; Bank Details</span></a></li>
                         </ul>
                     </li>
 
@@ -153,10 +153,10 @@ $careerGroup = ['career', 'volunteer', 'hr-administration', 'document-verificati
                             Career
                         </a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="career.php">Career Openings</a></li>
-                            <li><a class="dropdown-item" href="volunteer.php">Volunteer Registration</a></li>
-                            <li><a class="dropdown-item" href="hr-administration.php">HR &amp; Administration</a></li>
-                            <li><a class="dropdown-item" href="document-verification.php">Document Verification</a></li>
+                            <li><a class="dropdown-item <?php echo ($activePage === 'career') ? 'active' : ''; ?>" href="career.php"><span class="sub-icon"><i class="fa-solid fa-briefcase"></i></span><span>Career Openings</span></a></li>
+                            <li><a class="dropdown-item <?php echo ($activePage === 'volunteer') ? 'active' : ''; ?>" href="volunteer.php"><span class="sub-icon"><i class="fa-solid fa-hands-helping"></i></span><span>Volunteer Registration</span></a></li>
+                            <li><a class="dropdown-item <?php echo ($activePage === 'hr-administration') ? 'active' : ''; ?>" href="hr-administration.php"><span class="sub-icon"><i class="fa-solid fa-users-gear"></i></span><span>HR &amp; Administration</span></a></li>
+                            <li><a class="dropdown-item <?php echo ($activePage === 'document-verification') ? 'active' : ''; ?>" href="document-verification.php"><span class="sub-icon"><i class="fa-solid fa-qrcode"></i></span><span>Document Verification</span></a></li>
                         </ul>
                     </li>
 
