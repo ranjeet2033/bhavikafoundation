@@ -1,0 +1,63 @@
+Options -Indexes
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# Static Asset Caching
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+</IfModule>
+
+# Block direct HTTP access to sensitive files and internal directories
+<FilesMatch "^(\.env|\.env\.example|composer\.json|composer\.lock|.*\.sql|.*\.md)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block internal directories from direct HTTP access
+    RewriteRule ^(app|database|storage|vendor)/ - [F,L]
+
+    # Preserve existing files and directories
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # SEO-friendly clean URLs for all 20+ pages
+    RewriteRule ^about/?$ about.php [L,QSA]
+    RewriteRule ^vision-mission/?$ vision-mission.php [L,QSA]
+    RewriteRule ^board-of-directors/?$ team.php [L,QSA]
+    RewriteRule ^team/?$ team.php [L,QSA]
+    RewriteRule ^our-work/?$ programs.php [L,QSA]
+    RewriteRule ^programs/?$ programs.php [L,QSA]
+    RewriteRule ^healthcare/?$ healthcare.php [L,QSA]
+    RewriteRule ^education/?$ education.php [L,QSA]
+    RewriteRule ^women-empowerment/?$ women-empowerment.php [L,QSA]
+    RewriteRule ^projects/?$ projects.php [L,QSA]
+    RewriteRule ^gallery/?$ gallery.php [L,QSA]
+    RewriteRule ^news/?$ news.php [L,QSA]
+    RewriteRule ^csr-funding/?$ csr-funding.php [L,QSA]
+    RewriteRule ^csr-partnership/?$ csr-partnership.php [L,QSA]
+    RewriteRule ^donate/?$ donate.php [L,QSA]
+    RewriteRule ^career/?$ career.php [L,QSA]
+    RewriteRule ^volunteer/?$ volunteer.php [L,QSA]
+    RewriteRule ^company-documents/?$ company-documents.php [L,QSA]
+    RewriteRule ^hr-administration/?$ hr-administration.php [L,QSA]
+    RewriteRule ^document-verification/?$ document-verification.php [L,QSA]
+    RewriteRule ^verify/?$ document-verification.php [L,QSA]
+    RewriteRule ^verify/([A-Za-z0-9_-]+)/?$ document-verification.php?t=$1 [L,QSA]
+    RewriteRule ^contact/?$ contact.php [L,QSA]
+    RewriteRule ^privacy/?$ privacy.php [L,QSA]
+    RewriteRule ^terms/?$ terms.php [L,QSA]
+</IfModule>

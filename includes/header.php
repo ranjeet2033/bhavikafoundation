@@ -1,12 +1,33 @@
+<?php
+require_once __DIR__ . '/../config.php';
+$siteTagline = get_setting('org_tagline', ORG_TAGLINE);
+$siteTicker = get_setting('ticker_text', 'Bhavika Welfare Foundation — Healing Lives, Building Hope | Healthcare, Education & Women Empowerment across Uttarakhand.');
+$sitePhone = get_setting('org_phone', ORG_PHONE);
+$telHref = preg_replace('/[^+\d]/', '', $sitePhone);
+$waHref = preg_replace('/\D+/', '', $sitePhone);
+if (strlen($waHref) === 10) {
+    $waHref = '91' . $waHref;
+}
+$activePage = $activePage ?? 'home';
+$aboutGroup = ['about', 'vision-mission', 'team', 'company-documents'];
+$workGroup = ['programs', 'healthcare', 'education', 'women-empowerment', 'projects', 'gallery', 'news'];
+$csrGroup = ['csr-funding', 'csr-partnership', 'donate'];
+$careerGroup = ['career', 'volunteer', 'hr-administration', 'document-verification'];
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo isset($pageTitle) ? $pageTitle : 'Bhavika Welfare Foundation'; ?></title>
-    <meta name="description" content="<?php echo isset($pageDescription) ? $pageDescription : 'A registered public charitable trust dedicated to rural education, woman empowerment, clean healthcare, and ecological sustainability.'; ?>">
+    <base href="<?php echo e(rtrim(app_url(''), '/') . '/'); ?>">
+    <title><?php echo e($pageTitle ?? 'Bhavika Welfare Foundation | Healing Lives, Building Hope'); ?></title>
+    <link rel="icon" type="image/jpeg" href="images/logo.jpg">
+    <link rel="apple-touch-icon" href="images/logo.jpg">
+    <meta name="description" content="<?php echo e($pageDescription ?? 'Bhavika Welfare Foundation is a Section 8 non-profit company dedicated to Healthcare, Education, Women Empowerment, and Community Welfare across Uttarakhand.'); ?>">
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome -->
@@ -14,105 +35,138 @@
     <!-- AOS.js CSS -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css?v=1.1.2">
+    <link rel="stylesheet" href="css/style.css?v=2.0.1">
     <?php if (isset($extraHead)) echo $extraHead; ?>
 </head>
-<body class="<?php echo isset($bodyClass) ? $bodyClass : 'bg-canvas'; ?>">
+<body class="<?php echo e($bodyClass ?? 'bg-canvas'); ?>">
 
-    <!-- Red Top Utility Bar -->
+    <!-- Forest Green Top Utility Bar -->
     <div class="top-utility-bar d-block">
         <div class="container-fluid px-3 px-lg-4">
-            <!-- Desktop Layout (All side-by-side, visible on lg and above) -->
             <div class="d-none d-lg-flex justify-content-between align-items-center w-100">
                 <div class="d-flex align-items-center gap-2 flex-shrink-0">
-                    <a href="https://www.facebook.com/bhavikawelfarefoundation" target="_blank" class="top-social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/bhavikawelfarefoundation?igsh=ZWdtdTB1bXdlNjQz" target="_blank" class="top-social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="https://wa.me/918865944833" target="_blank" class="top-social-icon bg-success text-white" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                    <a href="https://www.bhavikawelfarefoundation.org" target="_blank" class="top-social-icon" aria-label="Website"><i class="fas fa-globe"></i></a>
+                    <a href="https://www.facebook.com/bhavikawelfarefoundation" target="_blank" rel="noopener" class="top-social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/bhavikawelfarefoundation?igsh=ZWdtdTB1bXdlNjQz" target="_blank" rel="noopener" class="top-social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/<?php echo e($waHref); ?>" target="_blank" rel="noopener" class="top-social-icon bg-success text-white" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="document-verification.php" class="top-social-icon" title="Verify Official Documents" aria-label="Document Verification"><i class="fas fa-qrcode"></i></a>
                 </div>
-                
-                <!-- Middle Side: News & Updates Marquee -->
+
                 <div class="news-ticker-container d-flex align-items-center mx-4 flex-grow-1">
                     <div class="news-ticker-badge">
-                        <i class="fa-solid fa-bolt me-1"></i> News & Updates
+                        <i class="fa-solid fa-leaf me-1"></i> Section 8 NGO
                     </div>
                     <div class="news-ticker-content">
                         <div class="news-ticker-scroll">
-                            <span>“Join us & stay informed: Empowering lives, transforming communities!”</span>
+                            <span><?php echo e($siteTicker); ?></span>
                             <span class="ticker-separator"></span>
-                            <span>“Join us & stay informed: Empowering lives, transforming communities!”</span>
+                            <span><?php echo e($siteTicker); ?></span>
                             <span class="ticker-separator"></span>
-                            <span>“Join us & stay informed: Empowering lives, transforming communities!”</span>
-                            <span class="ticker-separator"></span>
-                            <span>“Join us & stay informed: Empowering lives, transforming communities!”</span>
+                            <span><?php echo e($siteTicker); ?></span>
                         </div>
                     </div>
                 </div>
-                
-                <!-- Right Side: Phone Contact -->
-                <div class="top-contact-info d-flex align-items-center flex-shrink-0">
-                    <a href="tel:+918865944833" class="text-white text-decoration-none fw-bold d-flex align-items-center gap-2 text-nowrap" style="font-size: 0.95rem; letter-spacing: 0.5px;">
-                        <i class="fa-solid fa-phone"></i> +91 8865944833
+
+                <div class="top-contact-info d-flex align-items-center gap-3 flex-shrink-0">
+                    <a href="tel:<?php echo e($telHref); ?>" class="text-white text-decoration-none fw-bold d-flex align-items-center gap-2 text-nowrap" style="font-size: 0.9rem;">
+                        <i class="fa-solid fa-phone text-accent-green"></i> <?php echo e($sitePhone); ?>
+                    </a>
+                    <a href="admin/login.php" class="text-white-50 text-decoration-none small border-start border-light border-opacity-25 ps-3">
+                        <i class="fa-solid fa-user-shield me-1"></i> Portal
                     </a>
                 </div>
             </div>
-            
-            <!-- Mobile/Tablet Layout (Stacked, visible below lg) -->
-            <div class="d-lg-none d-flex flex-column gap-2 py-1">
-                <!-- Row 1: Social Icons & Phone Contact -->
-                <div class="d-flex justify-content-between align-items-center w-100">
-                    <div class="d-flex align-items-center gap-2">
-                        <a href="https://www.facebook.com/bhavikawelfarefoundation" target="_blank" class="top-social-icon" style="width: 26px; height: 26px; font-size: 0.8rem;"><i class="fab fa-facebook-f"></i></a>
-                        <a href="https://www.instagram.com/bhavikawelfarefoundation?igsh=ZWdtdTB1bXdlNjQz" target="_blank" class="top-social-icon" style="width: 26px; height: 26px; font-size: 0.8rem;"><i class="fab fa-instagram"></i></a>
-                        <a href="https://www.bhavikawelfarefoundation.org" target="_blank" class="top-social-icon" style="width: 26px; height: 26px; font-size: 0.8rem;"><i class="fas fa-globe"></i></a>
-                    </div>
-                    <div class="top-contact-info d-flex align-items-center">
-                        <a href="tel:+918865944833" class="text-white text-decoration-none fw-bold d-flex align-items-center gap-2 text-nowrap" style="font-size: 0.85rem; letter-spacing: 0.3px;">
-                            <i class="fa-solid fa-phone"></i> +91 8865944833
-                        </a>
-                    </div>
-                </div>
-                <!-- Row 2: News Updates Marquee -->
-                <div class="news-ticker-container d-flex align-items-center w-100" style="height: 30px;">
-                    <div class="news-ticker-badge px-2" style="font-size: 0.75rem; height: 100%;">
-                        <i class="fa-solid fa-bolt me-1"></i> News & Updates
-                    </div>
-                    <div class="news-ticker-content">
-                        <div class="news-ticker-scroll" style="animation-duration: 25s;">
-                            <span>“Join us & stay informed: Empowering lives, transforming communities!”</span>
-                            <span class="ticker-separator"></span>
-                            <span>“Join us & stay informed: Empowering lives, transforming communities!”</span>
-                            <span class="ticker-separator"></span>
-                            <span>“Join us & stay informed: Empowering lives, transforming communities!”</span>
-                        </div>
-                    </div>
-                </div>
+
+            <!-- Mobile / Tablet Utility Row -->
+            <div class="d-lg-none d-flex justify-content-between align-items-center py-1">
+                <span class="small fw-semibold text-white text-truncate me-2">
+                    <i class="fa-solid fa-seedling text-accent-green me-1"></i> <?php echo e($siteTagline); ?>
+                </span>
+                <a href="tel:<?php echo e($telHref); ?>" class="text-white text-decoration-none fw-bold small text-nowrap">
+                    <i class="fa-solid fa-phone me-1"></i> <?php echo e($sitePhone); ?>
+                </a>
             </div>
         </div>
     </div>
 
-    <!-- Navigation Bar -->
+    <!-- Primary Corporate Navigation Bar -->
     <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
         <div class="container-fluid px-3 px-lg-4">
             <a class="navbar-brand-custom" href="index.php">
-                <img src="images/logo.jpg" alt="Bhavika Welfare Foundation Logo" style="height: 82px; border-radius: 8px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); background: var(--white); padding: 4px;"> 
+                <img src="images/logo.jpg" alt="Bhavika Welfare Foundation Logo" style="height: 68px; border-radius: 8px; box-shadow: var(--shadow-xs); border: 1px solid var(--border); background: var(--white); padding: 3px;">
+                <div class="d-none d-sm-flex flex-column lh-1">
+                    <span class="fw-extrabold" style="font-size: 1.08rem; color: var(--primary);">Bhavika Welfare Foundation</span>
+                    <small class="text-muted fw-semibold" style="font-size: 0.68rem; letter-spacing: 0.12em;"><?php echo e($siteTagline); ?></small>
+                </div>
             </a>
+
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
+
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto align-items-center">
-                    <li class="nav-item"><a class="nav-link <?php echo (isset($activePage) && $activePage === 'home') ? 'active' : ''; ?>" href="index.php">Home</a></li>
-                    <li class="nav-item"><a class="nav-link <?php echo (isset($activePage) && $activePage === 'about') ? 'active' : ''; ?>" href="about.php">About Us</a></li>
-                    <li class="nav-item"><a class="nav-link <?php echo (isset($activePage) && $activePage === 'programs') ? 'active' : ''; ?>" href="programs.php">Our Programs</a></li>
-                    <li class="nav-item"><a class="nav-link <?php echo (isset($activePage) && $activePage === 'team') ? 'active' : ''; ?>" href="team.php">Our Team</a></li>
-                    <li class="nav-item"><a class="nav-link <?php echo (isset($activePage) && $activePage === 'gallery') ? 'active' : ''; ?>" href="gallery.php">Gallery</a></li>
-                    <li class="nav-item"><a class="nav-link <?php echo (isset($activePage) && $activePage === 'news') ? 'active' : ''; ?>" href="news.php">News & Events</a></li>
-                    <li class="nav-item"><a class="nav-link <?php echo (isset($activePage) && $activePage === 'volunteer') ? 'active' : ''; ?>" href="volunteer.php">Volunteer</a></li>
-                    <li class="nav-item"><a class="nav-link <?php echo (isset($activePage) && $activePage === 'contact') ? 'active' : ''; ?>" href="contact.php">Contact Us</a></li>
-                    <li class="nav-item ms-lg-2 mt-3 mt-lg-0">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link <?php echo ($activePage === 'home') ? 'active' : ''; ?>" href="index.php">Home</a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle <?php echo in_array($activePage, $aboutGroup, true) ? 'active' : ''; ?>" href="about.php" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            About
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="about.php">About Us</a></li>
+                            <li><a class="dropdown-item" href="vision-mission.php">Vision &amp; Mission</a></li>
+                            <li><a class="dropdown-item" href="team.php">Board of Directors</a></li>
+                            <li><a class="dropdown-item" href="company-documents.php">Company Documents</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle <?php echo in_array($activePage, $workGroup, true) ? 'active' : ''; ?>" href="programs.php" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Our Work
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="programs.php">Our Work Overview</a></li>
+                            <li><a class="dropdown-item" href="healthcare.php">Healthcare</a></li>
+                            <li><a class="dropdown-item" href="education.php">Education</a></li>
+                            <li><a class="dropdown-item" href="women-empowerment.php">Women Empowerment</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="projects.php">Projects &amp; Activities</a></li>
+                            <li><a class="dropdown-item" href="gallery.php">Gallery</a></li>
+                            <li><a class="dropdown-item" href="news.php">News &amp; Updates</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle <?php echo in_array($activePage, $csrGroup, true) ? 'active' : ''; ?>" href="csr-funding.php" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            CSR &amp; Funding
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="csr-funding.php">CSR &amp; Funding</a></li>
+                            <li><a class="dropdown-item" href="csr-partnership.php">CSR Partnership</a></li>
+                            <li><a class="dropdown-item" href="donate.php">Online Donation &amp; Bank Details</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle <?php echo in_array($activePage, $careerGroup, true) ? 'active' : ''; ?>" href="career.php" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Career
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="career.php">Career Openings</a></li>
+                            <li><a class="dropdown-item" href="volunteer.php">Volunteer Registration</a></li>
+                            <li><a class="dropdown-item" href="hr-administration.php">HR &amp; Administration</a></li>
+                            <li><a class="dropdown-item" href="document-verification.php">Document Verification</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link <?php echo ($activePage === 'contact') ? 'active' : ''; ?>" href="contact.php">Contact</a>
+                    </li>
+
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
                         <a href="donate.php" class="btn btn-pill btn-pill-accent btn-navbar">
-                            <i class="fa-solid fa-heart me-2"></i> Donate Now
+                            <i class="fa-solid fa-heart me-1"></i> Donate Now
                         </a>
                     </li>
                 </ul>

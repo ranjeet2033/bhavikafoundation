@@ -1,119 +1,121 @@
 <?php
 $pageTitle = "Contact Us | Bhavika Welfare Foundation";
-$pageDescription = "Get in touch with Bhavika Welfare Foundation. Visit our office in Uttarakhand, call us, or send an email.";
+$pageDescription = "Contact Bhavika Welfare Foundation at Near Kali Chour Temple, Kathgodam Road, Haldwani, Uttarakhand, India.";
 $activePage = "contact";
-include 'includes/header.php';
+require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/includes/components.php';
+
+$feedback = null;
+$old = ['first_name' => '', 'last_name' => '', 'email' => '', 'phone' => '', 'subject' => '', 'message' => ''];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    foreach ($old as $k => $_) {
+        $old[$k] = clean_str($_POST[$k] ?? '', 2000);
+    }
+
+    if (!verify_csrf()) {
+        $feedback = ['type' => 'danger', 'msg' => 'Security verification failed. Please reload and try again.'];
+    } elseif ($old['first_name'] === '' || $old['last_name'] === '' || !valid_email($old['email']) || !valid_phone($old['phone']) || $old['subject'] === '' || $old['message'] === '') {
+        $feedback = ['type' => 'danger', 'msg' => 'Please complete all required fields with a valid email and phone number.'];
+    } else {
+        $stmt = db()->prepare(
+            'INSERT INTO contact_inquiries (first_name, last_name, email, phone, subject, message)
+             VALUES (?, ?, ?, ?, ?, ?)'
+        );
+        $stmt->execute([
+            $old['first_name'],
+            $old['last_name'],
+            strtolower($old['email']),
+            $old['phone'],
+            $old['subject'],
+            $old['message'],
+        ]);
+        $feedback = ['type' => 'success', 'msg' => 'Thank you! Your message has been saved and forwarded to our Haldwani office team.'];
+        $old = array_map(static fn() => '', $old);
+    }
+}
+
+$addr = get_setting('org_address', ORG_ADDRESS);
+$phone1 = get_setting('org_alt_phone', ORG_ALT_PHONE);
+$phone2 = get_setting('org_phone', ORG_PHONE);
+$email = get_setting('org_email', ORG_EMAIL);
 ?>
 
-    <!-- Page Header -->
-    <header class="page-header bg-white position-relative overflow-hidden py-5">
-        <div class="hero-shape hero-shape-1" style="background: var(--primary-light); opacity: 0.15; top: -50%; right: -20%; width: 400px; height: 400px;"></div>
-        <div class="container position-relative z-1" data-aos="fade-up">
-            <span class="eyebrow-tag text-primary mx-auto d-table mb-3">Reach Out</span>
-            <h1 class="page-header-title mb-3">Contact <span class="text-gradient">Us</span></h1>
-            <div class="mx-auto" style="width: 60px; height: 4px; background: linear-gradient(90deg, var(--primary), var(--secondary)); border-radius: var(--radius-pill); margin-bottom: 20px;"></div>
-            <p class="lead text-muted mx-auto" style="max-width: 600px; font-size: 1.1rem; line-height: 1.6;">Have questions about our programs, volunteering, or corporate partnerships? We're here to help.</p>
-        </div>
-    </header>
+<?php render_page_header('Reach Out', 'Contact <span class="text-gradient">Bhavika Welfare Foundation</span>', 'Have questions about our programs, CSR partnerships, volunteering, or document verification? Connect with our Haldwani office.'); ?>
 
-    <!-- Contact Split Section -->
-    <section class="section-padding bg-canvas position-relative overflow-hidden">
-        <div class="hero-shape hero-shape-1" style="background: var(--primary-light); opacity: 0.05; top: 10%; right: -10%;"></div>
-        
-        <div class="container position-relative z-1">
+    <section class="section-padding bg-canvas">
+        <div class="container">
             <div class="row g-5">
-                
-                <!-- Contact Info & Map -->
-                <div class="col-lg-5 pe-lg-5 text-center text-lg-start" data-aos="fade-right">
-                    <span class="eyebrow-tag mx-auto mx-lg-0 d-table d-lg-inline-block mb-3">Get in Touch</span>
-                    <h2 class="mb-4 text-dark font-heading">Find Our Offices</h2>
-                    <p class="text-muted mb-4 lh-lg" style="font-size: 1.05rem;">We coordinate our operations from our office in Haldwani, Uttarakhand. Feel free to reach out to us.</p>
+                <div class="col-lg-5" data-aos="fade-right">
+                    <span class="eyebrow-tag mb-3">Head Office</span>
+                    <h2 class="fw-bold mb-3">Office Details</h2>
+                    <p class="text-muted lh-lg mb-4">We coordinate our grassroots operations across Uttarakhand from our registered office in Haldwani.</p>
 
-                    <div class="d-flex flex-column gap-4 mb-4 text-start">
-                        <div class="d-flex align-items-center gap-4 p-4 bg-white rounded-4 shadow-sm border-start border-primary border-4 hover-translate-up transition-transform">
-                            <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; flex-shrink: 0;">
-                                <i class="fa-solid fa-location-dot fs-5"></i>
-                            </div>
+                    <div class="d-flex flex-column gap-3">
+                        <div class="card-corporate p-4 border-start border-4 border-success d-flex flex-row gap-3 align-items-start">
+                            <i class="fa-solid fa-location-dot text-success fs-4 mt-1"></i>
                             <div>
-                                <h4 class="fw-bold h6 mb-1 text-dark">Registered Office</h4>
-                                <p class="text-muted small mb-0">Sultanpur, Golapar, Haldwani, Uttarakhand</p>
+                                <h4 class="fw-bold h6 mb-1">Registered Address</h4>
+                                <p class="text-muted small mb-0"><?php echo e($addr); ?></p>
                             </div>
                         </div>
-                        <div class="d-flex align-items-center gap-4 p-4 bg-white rounded-4 shadow-sm border-start border-primary border-4 hover-translate-up transition-transform">
-                            <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; flex-shrink: 0;">
-                                <i class="fa-solid fa-location-dot fs-5"></i>
-                            </div>
+                        <div class="card-corporate p-4 border-start border-4 border-success d-flex flex-row gap-3 align-items-start">
+                            <i class="fa-solid fa-phone text-success fs-4 mt-1"></i>
                             <div>
-                                <h4 class="fw-bold h6 mb-1 text-dark">Office Address</h4>
-                                <p class="text-muted small mb-0">Sultanpur, Golapar, Haldwani, Uttarakhand</p>
+                                <h4 class="fw-bold h6 mb-1">Phone</h4>
+                                <p class="text-muted small mb-0"><?php echo e($phone1 . ' / ' . $phone2); ?></p>
                             </div>
                         </div>
-                        <div class="d-flex align-items-center gap-4 p-4 bg-white rounded-4 shadow-sm border-start border-secondary border-4 hover-translate-up transition-transform">
-                            <div class="bg-secondary bg-opacity-10 text-secondary rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; flex-shrink: 0;">
-                                <i class="fa-solid fa-phone fs-5"></i>
-                            </div>
+                        <div class="card-corporate p-4 border-start border-4 border-success d-flex flex-row gap-3 align-items-start">
+                            <i class="fa-solid fa-envelope text-success fs-4 mt-1"></i>
                             <div>
-                                <h4 class="fw-bold h6 mb-1 text-dark">Phone</h4>
-                                <p class="text-muted small mb-0">+91 8057750966 / +91 8865944833 (Mon - Sat, 9am - 6pm)</p>
-                            </div>
-                        </div>
-                        <div class="d-flex align-items-center gap-4 p-4 bg-white rounded-4 shadow-sm border-start border-accent border-4 hover-translate-up transition-transform">
-                            <div class="bg-accent bg-opacity-10 text-accent rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; flex-shrink: 0;">
-                                <i class="fa-solid fa-envelope fs-5"></i>
-                            </div>
-                            <div>
-                                <h4 class="fw-bold h6 mb-1 text-dark">Email</h4>
-                                <p class="text-muted small mb-0">bhavikawelfarefoundation@gmail.com</p>
+                                <h4 class="fw-bold h6 mb-1">Official Email</h4>
+                                <p class="text-muted small mb-0"><?php echo e($email); ?></p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Contact Form -->
-                <div class="col-lg-7" data-aos="fade-left" data-aos-delay="200">
-                    <div class="glass-panel bg-white border shadow-lg p-4 p-md-5">
-                        <h3 class="fw-bold mb-4 text-center text-dark">Send Us a Message</h3>
-                        
-                        <div id="formFeedback" class="alert alert-success d-none text-center py-3 rounded-4 mb-4" role="alert">
-                            <i class="fa-solid fa-circle-check fs-4 text-success mb-2 d-block"></i>
-                            <h5 class="fw-bold mb-1">Message Sent!</h5>
-                            <p class="small mb-0">Thank you. Our representatives will get back to you shortly.</p>
-                        </div>
-
-                        <form id="contactForm" onsubmit="submitContactForm(event)">
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="card-corporate p-4 p-md-5">
+                        <h3 class="fw-bold h4 mb-4">Send Us a Message</h3>
+                        <?php if ($feedback): ?>
+                            <div class="alert alert-<?php echo e($feedback['type']); ?> rounded-3"><?php echo e($feedback['msg']); ?></div>
+                        <?php endif; ?>
+                        <form method="POST" action="contact.php">
+                            <?php echo csrf_field(); ?>
                             <div class="row g-3">
                                 <div class="col-md-6">
-                                    <label class="form-label fw-bold text-dark small">First Name</label>
-                                    <input type="text" class="form-control form-control-custom" placeholder="John" required>
+                                    <label class="form-label small fw-bold">First Name *</label>
+                                    <input type="text" name="first_name" class="form-control" value="<?php echo e($old['first_name']); ?>" required maxlength="80">
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label fw-bold text-dark small">Last Name</label>
-                                    <input type="text" class="form-control form-control-custom" placeholder="Doe" required>
+                                    <label class="form-label small fw-bold">Last Name *</label>
+                                    <input type="text" name="last_name" class="form-control" value="<?php echo e($old['last_name']); ?>" required maxlength="80">
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label fw-bold text-dark small">Email Address</label>
-                                    <input type="email" class="form-control form-control-custom" placeholder="john@example.com" required>
+                                    <label class="form-label small fw-bold">Email Address *</label>
+                                    <input type="email" name="email" class="form-control" value="<?php echo e($old['email']); ?>" required maxlength="150">
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label fw-bold text-dark small">Phone Number</label>
-                                    <input type="tel" class="form-control form-control-custom" placeholder="+91 8865944833" required>
+                                    <label class="form-label small fw-bold">Phone Number *</label>
+                                    <input type="tel" name="phone" class="form-control" value="<?php echo e($old['phone']); ?>" required maxlength="20">
                                 </div>
                                 <div class="col-12">
-                                    <label class="form-label fw-bold text-dark small">Subject</label>
-                                    <select class="form-select form-control-custom" required>
-                                        <option value="" selected disabled>Select subject</option>
-                                        <option value="general">General Inquiry</option>
-                                        <option value="volunteering">Volunteering</option>
-                                        <option value="partnership">Corporate CSR Partnership</option>
-                                        <option value="donation">Donation Question</option>
+                                    <label class="form-label small fw-bold">Subject *</label>
+                                    <select name="subject" class="form-select" required>
+                                        <option value="" disabled <?php echo $old['subject'] === '' ? 'selected' : ''; ?>>Select subject</option>
+                                        <?php foreach (['General Inquiry', 'Volunteering', 'Corporate CSR Partnership', 'Donation Question', 'Medical Relief Referral'] as $subj): ?>
+                                            <option value="<?php echo e($subj); ?>" <?php echo $old['subject'] === $subj ? 'selected' : ''; ?>><?php echo e($subj); ?></option>
+                                        <?php endforeach; ?>
                                     </select>
                                 </div>
                                 <div class="col-12">
-                                    <label class="form-label fw-bold text-dark small">Message</label>
-                                    <textarea class="form-control form-control-custom" rows="4" placeholder="How can we help you?" required></textarea>
+                                    <label class="form-label small fw-bold">Message *</label>
+                                    <textarea name="message" rows="4" class="form-control" required maxlength="2000"><?php echo e($old['message']); ?></textarea>
                                 </div>
                                 <div class="col-12">
-                                    <button type="submit" class="btn btn-pill-primary w-100 py-3 mt-3 fs-6 shadow">
+                                    <button type="submit" class="btn btn-pill btn-pill-primary w-100 py-3">
                                         Send Message <i class="fa-solid fa-paper-plane ms-2"></i>
                                     </button>
                                 </div>
@@ -121,35 +123,21 @@ include 'includes/header.php';
                         </form>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
-    
-    <!-- Location Map Embed -->
+
     <section class="section-padding bg-white border-top">
         <div class="container">
-            <div class="text-center mb-4" data-aos="fade-up">
-                <span class="eyebrow-tag mx-auto d-table mb-2">Visit Our Office</span>
-                <h3 class="fw-bold">Find Us on Google Maps</h3>
-                <p class="text-muted small">Sultanpur, Golapar, Haldwani, Uttarakhand</p>
+            <div class="text-center mb-4">
+                <span class="eyebrow-tag mb-2">Location</span>
+                <h3 class="fw-bold">Find Us in Haldwani</h3>
+                <p class="text-muted small"><?php echo e($addr); ?></p>
             </div>
-            <div class="rounded-4 overflow-hidden shadow-lg border" data-aos="zoom-in" style="height: 450px;">
-                <iframe src="https://maps.google.com/maps?q=Sultanpur%2C%20Golapar%2C%20Haldwani%2C%20Uttarakhand&t=&z=14&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            <div class="rounded-4 overflow-hidden shadow border" style="height: 400px;">
+                <iframe src="https://maps.google.com/maps?q=Kali%20Chour%20Temple%2C%20Kathgodam%20Road%2C%20Haldwani%2C%20Uttarakhand&t=&z=14&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
             </div>
         </div>
     </section>
 
-    <script>
-        function submitContactForm(event) {
-            event.preventDefault();
-            const form = document.getElementById('contactForm');
-            const feedback = document.getElementById('formFeedback');
-            form.classList.add('d-none');
-            feedback.classList.remove('d-none');
-            feedback.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-    </script>
-
-<?php include 'includes/footer.php'; ?>
-
+<?php include __DIR__ . '/includes/footer.php'; ?>

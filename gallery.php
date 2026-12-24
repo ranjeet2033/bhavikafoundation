@@ -2,131 +2,20 @@
 $pageTitle = "Photo Gallery | Bhavika Welfare Foundation";
 $pageDescription = "View the impact of our fieldwork through our photo gallery — center inaugurations, elderly care drives, and medical relief outreach.";
 $activePage = "gallery";
+require_once __DIR__ . '/config.php';
 
-$galleryItems = [
-    [
-        'src' => 'images/foundation_ribbon_cutting.jpg',
-        'alt' => 'Bhavika Welfare Foundation Center Inauguration Ribbon Cutting',
-        'title' => 'Foundation Center Inauguration',
-        'caption' => 'Ribbon-cutting ceremony marking the launch of our community welfare center.',
-        'category' => 'events',
-        'badge' => 'Events & Center',
-        'sensitive' => false,
-    ],
-    [
-        'src' => 'images/foundation_team_group.jpg',
-        'alt' => 'Bhavika Welfare Foundation Leadership and Team Group Photo',
-        'title' => 'Leadership & Community Team',
-        'caption' => 'Directors, volunteers, and community well-wishers together at our center launch.',
-        'category' => 'events',
-        'badge' => 'Events & Center',
-        'sensitive' => false,
-    ],
-    [
-        'src' => 'images/foundation_welcome_bouquet.jpg',
-        'alt' => 'Director Mrs. Babita Welcoming Chief Guest with Bouquet',
-        'title' => 'Welcoming Our Dignitaries',
-        'caption' => 'Director Mrs. Babita greeting our honored guest at the foundation ceremony.',
-        'category' => 'events',
-        'badge' => 'Events & Center',
-        'sensitive' => false,
-    ],
-    [
-        'src' => 'images/vriddha_ashram_gathering.jpg',
-        'alt' => 'Bhavika Welfare Foundation Visit to Vriddha Ashram',
-        'title' => 'Vriddha Ashram Community Visit',
-        'caption' => 'Spending quality time and listening to elderly residents at the old age home.',
-        'category' => 'elderly',
-        'badge' => 'Elderly Care',
-        'sensitive' => false,
-    ],
-    [
-        'src' => 'images/elders_blessing_volunteer.jpg',
-        'alt' => 'Elderly Resident Blessing Volunteer at Vriddha Ashram',
-        'title' => 'Blessings & Warmth Drive',
-        'caption' => 'Distributing warm shawls and receiving heartfelt blessings from senior residents.',
-        'category' => 'elderly',
-        'badge' => 'Elderly Care',
-        'sensitive' => false,
-    ],
-    [
-        'src' => 'images/elders_sweets_distribution.jpg',
-        'alt' => 'Volunteer Sharing Sweets and Snacks with Elderly Woman',
-        'title' => 'Sweets & Refreshment Distribution',
-        'caption' => 'Sharing sweets and tea snacks with elderly residents during our care visit.',
-        'category' => 'elderly',
-        'badge' => 'Elderly Care',
-        'sensitive' => false,
-    ],
-    [
-        'src' => 'images/medical_aid_home_visit_1.jpg',
-        'alt' => 'Medical Relief Home Visit with Child and Father',
-        'title' => 'Child Medical Relief Outreach',
-        'caption' => 'Home visit to assess urgent surgical and medical assistance for a young girl.',
-        'category' => 'medical',
-        'badge' => 'Medical Relief',
-        'sensitive' => false,
-    ],
-    [
-        'src' => 'images/medical_aid_home_visit_2.jpg',
-        'alt' => 'Father and Daughter During Foundation Medical Assessment',
-        'title' => 'Family Care & Case Support',
-        'caption' => 'Standing beside underprivileged families to coordinate specialized treatment.',
-        'category' => 'medical',
-        'badge' => 'Medical Relief',
-        'sensitive' => false,
-    ],
-    [
-        'src' => 'images/medical_aid_dressing_care.jpg',
-        'alt' => 'Caregiver Tending to Child Medical Dressing at Home',
-        'title' => 'Post-Surgery Care & Support',
-        'caption' => 'Supporting ongoing wound care, hygiene supplies, and medical follow-ups at home.',
-        'category' => 'medical',
-        'badge' => 'Medical Relief',
-        'sensitive' => false,
-    ],
-    [
-        'src' => 'images/medical_aid_closeup_1.jpg',
-        'alt' => 'Medical Case Documentation - Abdominal Stoma Assessment',
-        'title' => 'Medical Case Documentation (1)',
-        'caption' => 'Clinical documentation used to arrange urgent pediatric surgical care.',
-        'category' => 'medical',
-        'badge' => 'Medical Relief',
-        'sensitive' => true,
-    ],
-    [
-        'src' => 'images/medical_aid_closeup_2.jpg',
-        'alt' => 'Medical Case Documentation - Physical Health Check',
-        'title' => 'Medical Case Documentation (2)',
-        'caption' => 'Field health assessment documented for medical aid sponsorship.',
-        'category' => 'medical',
-        'badge' => 'Medical Relief',
-        'sensitive' => true,
-    ],
-    [
-        'src' => 'images/medical_aid_closeup_3.jpg',
-        'alt' => 'Medical Case Documentation - Stoma Care Need',
-        'title' => 'Medical Case Documentation (3)',
-        'caption' => 'Medical review showing critical need for stoma supplies and follow-up treatment.',
-        'category' => 'medical',
-        'badge' => 'Medical Relief',
-        'sensitive' => true,
-    ],
-    [
-        'src' => 'images/Bhavika_office.jpg',
-        'alt' => 'Bhavika Welfare Foundation Office',
-        'title' => 'Foundation Headquarters',
-        'caption' => 'Bhavika Welfare Foundation office and community support hub.',
-        'category' => 'events',
-        'badge' => 'Events & Center',
-        'sensitive' => false,
-    ],
+$galleryItems = db()->query("SELECT * FROM gallery_items WHERE status = 'active' ORDER BY display_order ASC, id DESC")->fetchAll();
+$badgeLabels = [
+    'events' => 'Events & Center',
+    'elderly' => 'Elderly Care',
+    'medical' => 'Medical Relief',
+    'programs' => 'Programs',
 ];
 
 $extraHead = '
     <style>
         .gallery-filter-btn {
-            border: 1px solid rgba(15, 23, 42, 0.12);
+            border: 1px solid rgba(20, 83, 45, 0.18);
             background: var(--white);
             color: var(--dark);
             border-radius: 50px;
@@ -161,7 +50,7 @@ $extraHead = '
             box-shadow: var(--shadow-sm);
             transition: var(--transition);
             cursor: pointer;
-            background: #0f172a;
+            background: #0A2E1A;
         }
         .gallery-item.is-hidden {
             display: none;
@@ -186,7 +75,7 @@ $extraHead = '
         .gallery-overlay {
             position: absolute;
             bottom: 0; left: 0; right: 0;
-            background: linear-gradient(to top, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0.55) 65%, transparent 100%);
+            background: linear-gradient(to top, rgba(10, 46, 26, 0.92) 0%, rgba(10, 46, 26, 0.55) 65%, transparent 100%);
             padding: 2rem 1.25rem 1.25rem;
             color: white;
             opacity: 0;
@@ -208,10 +97,9 @@ $extraHead = '
             justify-content: center;
             text-align: center;
             padding: 1.5rem;
-            background: rgba(15, 23, 42, 0.55);
+            background: rgba(10, 46, 26, 0.65);
             color: #ffffff;
             z-index: 3;
-            transition: opacity 0.25s ease;
         }
         .gallery-item:not(.is-sensitive-locked) .sensitive-gate {
             display: none;
@@ -247,23 +135,14 @@ $extraHead = '
         }
     </style>
 ';
-include 'includes/header.php';
+require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/includes/components.php';
 ?>
 
-    <!-- Page Header -->
-    <header class="page-header bg-white">
-        <div class="container" data-aos="fade-up">
-            <span class="eyebrow-tag">Our Impact in Pictures</span>
-            <h1 class="page-header-title">Photo <span class="text-gradient">Gallery</span></h1>
-            <p class="lead text-muted mx-auto" style="max-width: 680px; font-size: 1.05rem;">A genuine visual journey through our center inauguration, Vriddha Ashram elderly care visits, and grassroots medical relief outreach.</p>
-        </div>
-    </header>
+<?php render_page_header('Our Impact in Pictures', 'Photo <span class="text-gradient">Gallery</span>', 'A genuine visual record of our Haldwani center inauguration, Vriddha Ashram elderly care visits, and medical relief outreach.'); ?>
 
-    <!-- Gallery Section -->
     <section class="section-padding bg-canvas position-relative">
         <div class="container">
-
-            <!-- Category Filters -->
             <div class="d-flex flex-wrap justify-content-center gap-2 mb-5" data-aos="fade-up">
                 <button type="button" class="gallery-filter-btn active" data-filter="all">All Photos (<?php echo count($galleryItems); ?>)</button>
                 <button type="button" class="gallery-filter-btn" data-filter="events">Events &amp; Center</button>
@@ -274,31 +153,31 @@ include 'includes/header.php';
             <div class="gallery-grid" id="galleryGrid">
                 <?php foreach ($galleryItems as $index => $item): ?>
                     <?php
-                        $isSensitive = !empty($item['sensitive']);
-                        $delay = (($index % 3) + 1) * 100;
+                        $isSensitive = !empty($item['is_sensitive']);
+                        $delay = (($index % 3) + 1) * 80;
+                        $badge = $badgeLabels[$item['category']] ?? ucfirst((string)$item['category']);
                         $itemClasses = 'gallery-item' . ($isSensitive ? ' is-sensitive-locked' : '');
                     ?>
                     <div class="<?php echo $itemClasses; ?>"
-                         data-category="<?php echo htmlspecialchars($item['category']); ?>"
-                         data-sensitive="<?php echo $isSensitive ? 'true' : 'false'; ?>"
-                         data-src="<?php echo htmlspecialchars($item['src']); ?>"
-                         data-title="<?php echo htmlspecialchars($item['title']); ?>"
-                         data-caption="<?php echo htmlspecialchars($item['caption']); ?>"
+                         data-category="<?php echo e($item['category']); ?>"
+                         data-src="<?php echo e($item['image_path']); ?>"
+                         data-title="<?php echo e($item['title']); ?>"
+                         data-caption="<?php echo e($item['caption']); ?>"
                          data-aos="fade-up"
                          data-aos-delay="<?php echo $delay; ?>">
 
                         <span class="badge bg-dark bg-opacity-75 text-white rounded-pill px-3 py-1 gallery-cat-badge">
-                            <?php echo htmlspecialchars($item['badge']); ?>
+                            <?php echo e($badge); ?>
                         </span>
 
-                        <img src="<?php echo htmlspecialchars($item['src']); ?>" alt="<?php echo htmlspecialchars($item['alt']); ?>" loading="lazy">
+                        <img src="<?php echo e($item['image_path']); ?>" alt="<?php echo e($item['title']); ?>" loading="lazy">
 
                         <?php if ($isSensitive): ?>
                             <div class="sensitive-gate">
                                 <div class="bg-danger bg-opacity-25 text-white rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 52px; height: 52px;">
                                     <i class="fa-solid fa-eye-slash fs-4"></i>
                                 </div>
-                                <h6 class="fw-bold mb-1">Medical Case Documentation</h6>
+                                <h6 class="fw-bold text-white mb-1">Medical Case Documentation</h6>
                                 <p class="small text-white-50 mb-3" style="max-width: 240px;">Contains close-up clinical imagery of a child patient requiring medical aid.</p>
                                 <button type="button" class="btn btn-sm btn-light rounded-pill px-3 fw-semibold js-reveal-btn">
                                     <i class="fa-regular fa-eye me-1"></i> Click to View
@@ -310,19 +189,11 @@ include 'includes/header.php';
                         <?php endif; ?>
 
                         <div class="gallery-overlay">
-                            <h5 class="fw-bold mb-1"><?php echo htmlspecialchars($item['title']); ?></h5>
-                            <p class="small mb-0 text-white-50"><?php echo htmlspecialchars($item['caption']); ?></p>
+                            <h5 class="fw-bold text-white mb-1"><?php echo e($item['title']); ?></h5>
+                            <p class="small mb-0 text-white-50"><?php echo e($item['caption']); ?></p>
                         </div>
                     </div>
                 <?php endforeach; ?>
-            </div>
-
-            <div class="text-center mt-5 pt-4">
-                <p class="text-muted mb-4">Would you like to support our medical relief and elderly care initiatives?</p>
-                <div class="d-flex flex-wrap justify-content-center gap-3">
-                    <a href="donate.php" class="btn btn-pill btn-pill-accent px-5"><i class="fa-solid fa-heart me-2"></i> Support a Cause</a>
-                    <a href="contact.php" class="btn btn-pill btn-pill-primary px-5">Contact to Visit</a>
-                </div>
             </div>
         </div>
     </section>
@@ -332,7 +203,7 @@ include 'includes/header.php';
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content bg-dark text-white border-0 rounded-4 overflow-hidden">
                 <div class="modal-header border-bottom border-secondary border-opacity-25">
-                    <h5 class="modal-title fw-bold" id="galleryLightboxTitle"></h5>
+                    <h5 class="modal-title fw-bold text-white" id="galleryLightboxTitle"></h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body p-0 text-center bg-black">
@@ -407,5 +278,6 @@ $extraScripts = '
         });
     </script>
 ';
-include 'includes/footer.php';
+render_cta_band();
+include __DIR__ . '/includes/footer.php';
 ?>

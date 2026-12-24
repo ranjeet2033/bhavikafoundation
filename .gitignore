@@ -1,0 +1,5 @@
+/.env
+/storage/documents/*
+/storage/resumes/*
+/storage/staff_photos/*
+/storage/logs/*

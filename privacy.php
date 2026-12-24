@@ -2,34 +2,30 @@
 $pageTitle = "Privacy Policy | Bhavika Welfare Foundation";
 $pageDescription = "Read the Bhavika Welfare Foundation Privacy Policy.";
 $activePage = "";
-include 'includes/header.php';
+require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/includes/components.php';
 ?>
 
-    <header class="py-5 bg-white border-bottom" style="margin-top: -24px;">
-        <div class="container py-5 mt-5 text-center" data-aos="fade-up">
-            <h1 class="display-5 fw-bold">Privacy <span class="text-gradient">Policy</span></h1>
-            <p class="text-muted mx-auto mt-3">Last Updated: October 2023</p>
-        </div>
-    </header>
+<?php render_page_header('Legal & Compliance', 'Privacy <span class="text-gradient">Policy</span>', 'Effective from 30 July 2026 — Bhavika Welfare Foundation (Section 8 Company).'); ?>
 
     <section class="section-padding bg-canvas">
         <div class="container">
             <div class="row justify-content-center">
-                <div class="col-lg-8 glass-panel bg-white p-5 shadow-sm">
-                    <h3 class="fw-bold mb-4">1. Introduction</h3>
-                    <p class="text-muted lh-lg mb-4">Welcome to Bhavika Welfare Foundation. We respect your privacy and are committed to protecting your personal data. This privacy policy will inform you as to how we look after your personal data when you visit our website.</p>
-                    
-                    <h3 class="fw-bold mb-4">2. The Data We Collect</h3>
-                    <p class="text-muted lh-lg mb-4">We may collect, use, store and transfer different kinds of personal data about you when you make a donation, sign up to volunteer, or contact us. This includes Identity Data (First name, last name), Contact Data (Email address, telephone numbers), and Financial Data (PAN card details for 80G receipts).</p>
+                <div class="col-lg-8 card-corporate p-4 p-md-5">
+                    <h3 class="fw-bold h5 mb-3">1. Introduction</h3>
+                    <p class="text-muted lh-lg mb-4">Bhavika Welfare Foundation ("we", "our") is a Section 8 Company incorporated on 30 July 2026 with its registered office at Near Kali Chour Temple, Kathgodam Road, Haldwani, Uttarakhand, India. We respect your privacy and protect personal data submitted through our website.</p>
 
-                    <h3 class="fw-bold mb-4">3. How We Use Your Data</h3>
-                    <p class="text-muted lh-lg mb-4">We will only use your personal data when the law allows us to. Most commonly, we will use your personal data to process your donation, issue an 80G tax receipt, or contact you regarding your volunteer application.</p>
-                    
-                    <h3 class="fw-bold mb-4">4. Data Security</h3>
-                    <p class="text-muted lh-lg mb-0">We have put in place appropriate security measures to prevent your personal data from being accidentally lost, used, or accessed in an unauthorized way. All payment transactions are encrypted and processed through secure third-party payment gateways.</p>
+                    <h3 class="fw-bold h5 mb-3">2. Information We Collect</h3>
+                    <p class="text-muted lh-lg mb-4">We collect information voluntarily provided through our Contact, Volunteer Registration, CSR Partnership, Career Application, Newsletter, and Donation forms—including name, email, phone number, and optional PAN details for donor records.</p>
+
+                    <h3 class="fw-bold h5 mb-3">3. How We Use Your Data</h3>
+                    <p class="text-muted lh-lg mb-4">Your information is used strictly to respond to inquiries, process volunteer/job applications, coordinate CSR initiatives, issue verifiable donation receipts, and comply with statutory reporting obligations.</p>
+
+                    <h3 class="fw-bold h5 mb-3">4. Data Security</h3>
+                    <p class="text-muted lh-lg mb-0">We apply prepared SQL queries, role-based access control, encrypted password storage, and secure payment gateway verification. Uploaded documents and resumes are stored outside direct web listing.</p>
                 </div>
             </div>
         </div>
     </section>
 
-<?php include 'includes/footer.php'; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>
