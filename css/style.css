@@ -1587,11 +1587,13 @@ h3 { font-size: clamp(1.8rem, 3vw, 2.2rem); }
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    transition: transform 6s cubic-bezier(0.25, 1, 0.5, 1);
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
 }
 
-.carousel-item.active .carousel-img-wrap {
-    transform: scale(1.06); /* Slow elegant zoom effect */
+.carousel-caption-custom h1,
+.carousel-caption-custom h2 {
+    text-shadow: 0 3px 16px rgba(0, 0, 0, 0.55);
 }
 
 .carousel-caption-custom {

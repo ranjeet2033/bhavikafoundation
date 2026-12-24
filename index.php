@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['form_type'] ?? '') === 'ho
         </div>
         <div class="carousel-inner">
             <div class="carousel-item active">
-                <div class="carousel-img-wrap" style="background-image: linear-gradient(rgba(10, 46, 26, 0.72), rgba(20, 83, 45, 0.80)), url('images/foundation_team_group.jpg'); background-position: center 25%;"></div>
+                <div class="carousel-img-wrap" style="background-image: linear-gradient(180deg, rgba(6, 26, 16, 0.48) 0%, rgba(10, 46, 26, 0.68) 100%), url('images/foundation_team_group.jpg'); background-position: center 25%;"></div>
                 <div class="carousel-caption-custom container">
                     <div class="row w-100 justify-content-center">
                         <div class="col-lg-10 col-xl-8 text-center" data-aos="fade-up">
@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['form_type'] ?? '') === 'ho
                                 <i class="fa-solid fa-leaf me-2"></i> Section 8 Non-Profit Company | Est. 30 July 2026
                             </span>
                             <h1 class="display-4 text-white fw-extrabold mb-3 font-heading">Healing Lives, Building Hope</h1>
-                            <p class="lead text-white-50 mb-4 fs-5">
+                            <p class="lead text-light-50 mb-4 fs-5">
                                 Bhavika Welfare Foundation drives accountable grassroots impact in Healthcare, Education, Women Empowerment, and Community Welfare from Haldwani, Uttarakhand.
                             </p>
                             <div class="d-flex flex-wrap justify-content-center gap-3">
@@ -69,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['form_type'] ?? '') === 'ho
             </div>
 
             <div class="carousel-item">
-                <div class="carousel-img-wrap" style="background-image: linear-gradient(rgba(10, 46, 26, 0.72), rgba(20, 83, 45, 0.80)), url('images/vriddha_ashram_gathering.jpg'); background-position: center center;"></div>
+                <div class="carousel-img-wrap" style="background-image: linear-gradient(180deg, rgba(6, 26, 16, 0.48) 0%, rgba(10, 46, 26, 0.68) 100%), url('images/vriddha_ashram_gathering.jpg'); background-position: center center;"></div>
                 <div class="carousel-caption-custom container">
                     <div class="row w-100 justify-content-center">
                         <div class="col-lg-10 col-xl-8 text-center">
@@ -77,7 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['form_type'] ?? '') === 'ho
                                 <i class="fa-solid fa-heart-pulse me-2"></i> Healthcare &amp; Elderly Care
                             </span>
                             <h2 class="display-4 text-white fw-extrabold mb-3 font-heading">Compassionate Medical &amp; Elder Support</h2>
-                            <p class="lead text-white-50 mb-4 fs-5">
+                            <p class="lead text-light-50 mb-4 fs-5">
                                 Direct home-visit medical relief for vulnerable children and dignified support drives at Vriddha Ashram centers.
                             </p>
                             <div class="d-flex flex-wrap justify-content-center gap-3">
@@ -90,7 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['form_type'] ?? '') === 'ho
             </div>
 
             <div class="carousel-item">
-                <div class="carousel-img-wrap" style="background-image: linear-gradient(rgba(10, 46, 26, 0.72), rgba(20, 83, 45, 0.80)), url('images/foundation_ribbon_cutting.jpg'); background-position: center 20%;"></div>
+                <div class="carousel-img-wrap" style="background-image: linear-gradient(180deg, rgba(6, 26, 16, 0.48) 0%, rgba(10, 46, 26, 0.68) 100%), url('images/foundation_ribbon_cutting.jpg'); background-position: center 20%;"></div>
                 <div class="carousel-caption-custom container">
                     <div class="row w-100 justify-content-center">
                         <div class="col-lg-10 col-xl-8 text-center">
@@ -98,7 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['form_type'] ?? '') === 'ho
                                 <i class="fa-solid fa-venus me-2"></i> Education &amp; Women Empowerment
                             </span>
                             <h2 class="display-4 text-white fw-extrabold mb-3 font-heading">Empowering Women &amp; Youth for Self-Reliance</h2>
-                            <p class="lead text-white-50 mb-4 fs-5">
+                            <p class="lead text-light-50 mb-4 fs-5">
                                 Building sustainable livelihoods, vocational skills, and educational pathways across communities in Uttarakhand.
                             </p>
                             <div class="d-flex flex-wrap justify-content-center gap-3">
