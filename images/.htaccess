@@ -1,0 +1,7 @@
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<FilesMatch "\.(php|php\d|phtml|phar|pl|py|jsp|asp|aspx|cgi|sh|bash|exe|bat|cmd|html|htm|svg)$">
+    Require all denied
+</FilesMatch>
+Options -ExecCGI -Indexes

@@ -8,11 +8,14 @@ function db(): PDO
         return $pdo;
     }
 
-    $host = $_ENV['DB_HOST'] ?? '127.0.0.1';
-    $port = $_ENV['DB_PORT'] ?? '3306';
-    $name = $_ENV['DB_NAME'] ?? 'bhavika_foundation';
-    $user = $_ENV['DB_USER'] ?? 'root';
-    $pass = $_ENV['DB_PASS'] ?? '';
+    $dbCfgFile = BWF_ROOT . '/db-config.php';
+    $dbCfg = is_file($dbCfgFile) ? (array)require $dbCfgFile : [];
+
+    $host = (string)($dbCfg['host'] ?? $_ENV['DB_HOST'] ?? '127.0.0.1');
+    $port = (string)($dbCfg['port'] ?? $_ENV['DB_PORT'] ?? '3306');
+    $name = (string)($dbCfg['name'] ?? $_ENV['DB_NAME'] ?? 'bhavika_foundation');
+    $user = (string)($dbCfg['user'] ?? $_ENV['DB_USER'] ?? 'root');
+    $pass = (string)($dbCfg['pass'] ?? $_ENV['DB_PASS'] ?? '');
 
     $dsn = "mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4";
     $options = [

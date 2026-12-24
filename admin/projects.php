@@ -28,14 +28,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && verify_csrf()) {
         $cover = clean_str($_POST['cover_image'] ?? 'images/Bhavika_office.jpg', 255);
 
         if (!empty($_FILES['cover_file']['name'])) {
-            $finfo = new finfo(FILEINFO_MIME_TYPE);
-            $mime = (string)$finfo->file($_FILES['cover_file']['tmp_name']);
-            $allowed = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
-            if (isset($allowed[$mime]) && $_FILES['cover_file']['size'] <= 5 * 1024 * 1024) {
-                $fname = 'proj_' . bin2hex(random_bytes(8)) . '.' . $allowed[$mime];
-                if (move_uploaded_file($_FILES['cover_file']['tmp_name'], BWF_ROOT . '/images/' . $fname)) {
-                    $cover = 'images/' . $fname;
-                }
+            $up = upload_public_image_secure($_FILES['cover_file'], 'proj_', 5 * 1024 * 1024);
+            if ($up['ok']) {
+                $cover = $up['relative_path'];
+            } else {
+                flash_set('warning', $up['error']);
             }
         }
 

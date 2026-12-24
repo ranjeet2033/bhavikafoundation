@@ -22,7 +22,7 @@ if (!empty($prop['file_path'])) {
     $full = BWF_ROOT . '/' . ltrim((string)$prop['file_path'], '/\\');
     $base = realpath(BWF_ROOT . '/storage/documents');
     $real = realpath($full);
-    if ($base && $real && str_starts_with($real, $base) && is_file($real)) {
+    if ($base && $real && str_starts_with($real, $base . DIRECTORY_SEPARATOR) && is_file($real)) {
         $fname = preg_replace('/[^A-Za-z0-9_-]+/', '_', (string)$prop['proposal_code'] . '_' . $prop['version_label']) . '.pdf';
         header('Content-Type: application/pdf');
         header('X-Content-Type-Options: nosniff');

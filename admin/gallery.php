@@ -12,22 +12,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && verify_csrf()) {
         $category = clean_str($_POST['category'] ?? 'events', 20);
         $isSensitive = isset($_POST['is_sensitive']) ? 1 : 0;
 
-        if ($title !== '' && !empty($_FILES['photo']['tmp_name'])) {
-            $finfo = new finfo(FILEINFO_MIME_TYPE);
-            $mime = (string)$finfo->file($_FILES['photo']['tmp_name']);
-            $allowed = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
-            if (isset($allowed[$mime]) && $_FILES['photo']['size'] <= 5 * 1024 * 1024) {
-                $fname = 'gal_' . bin2hex(random_bytes(8)) . '.' . $allowed[$mime];
-                if (move_uploaded_file($_FILES['photo']['tmp_name'], BWF_ROOT . '/images/' . $fname)) {
-                    $pdo->prepare(
-                        'INSERT INTO gallery_items (title, caption, category, image_path, is_sensitive, display_order, status)
-                         VALUES (?, ?, ?, ?, ?, 1, "active")'
-                    )->execute([$title, $caption, $category, 'images/' . $fname, $isSensitive]);
-                    audit_log('gallery_uploaded', 'gallery_item', $fname, ['title' => $title]);
-                    flash_set('success', 'Photo added to gallery.');
-                }
+        if ($title !== '' && !empty($_FILES['photo']['name'])) {
+            $up = upload_public_image_secure($_FILES['photo'], 'gal_', 5 * 1024 * 1024);
+            if ($up['ok']) {
+                $pdo->prepare(
+                    'INSERT INTO gallery_items (title, caption, category, image_path, is_sensitive, display_order, status)
+                     VALUES (?, ?, ?, ?, ?, 1, "active")'
+                )->execute([$title, $caption, $category, $up['relative_path'], $isSensitive]);
+                audit_log('gallery_uploaded', 'gallery_item', $up['filename'], ['title' => $title]);
+                flash_set('success', 'Photo added to gallery.');
             } else {
-                flash_set('danger', 'Invalid image format or file too large (max 5 MB).');
+                flash_set('danger', $up['error']);
             }
         }
     } elseif ($action === 'toggle_status') {

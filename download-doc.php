@@ -41,7 +41,7 @@ $fullPath = BWF_ROOT . '/' . ltrim((string)$doc['file_path'], '/\\');
 $realBase = realpath(BWF_ROOT . '/storage/documents');
 $realTarget = realpath($fullPath);
 
-if (!$realBase || !$realTarget || !str_starts_with($realTarget, $realBase) || !is_file($realTarget)) {
+if (!$realBase || !$realTarget || !str_starts_with($realTarget, $realBase . DIRECTORY_SEPARATOR) || !is_file($realTarget)) {
     http_response_code(404);
     exit('Document file missing on server.');
 }
