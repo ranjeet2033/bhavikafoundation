@@ -1,4 +1,5 @@
 /.env
+/db-config.php
 /storage/documents/*
 /storage/resumes/*
 /storage/staff_photos/*

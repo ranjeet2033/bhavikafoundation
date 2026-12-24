@@ -1273,6 +1273,26 @@ h3 { font-size: clamp(1.8rem, 3vw, 2.2rem); }
         padding: 6px 10px !important;
         font-size: 0.95rem !important;
     }
+    .navbar-collapse {
+        padding: 12px 0 14px;
+        border-top: 1px solid var(--border);
+        margin-top: 8px;
+        max-height: 75vh;
+        overflow-y: auto;
+    }
+    .navbar-custom .dropdown-menu {
+        border: none !important;
+        background: #f8fafc !important;
+        box-shadow: none !important;
+        padding-left: 10px !important;
+        margin: 4px 0 !important;
+        border-radius: 10px !important;
+    }
+    .navbar-custom .nav-item .btn-pill {
+        width: 100%;
+        justify-content: center;
+        margin-top: 8px;
+    }
 }
 
 @media (max-width: 576px) {
@@ -1359,9 +1379,8 @@ h3 { font-size: clamp(1.8rem, 3vw, 2.2rem); }
         font-size: 0.85rem !important;
     }
 
-    /* Standard card grids like program lists & moments: force 2 per row */
-    #programs-grid > [class*="col-"],
-    .row > [class*="col-sm-6"] {
+    /* Standard card grids like program lists: 2 per row on mobile */
+    #programs-grid > [class*="col-"] {
         width: 50% !important;
         flex: 0 0 50% !important;
         max-width: 50% !important;
@@ -1694,14 +1713,28 @@ h3 { font-size: clamp(1.8rem, 3vw, 2.2rem); }
    COMPREHENSIVE MOBILE RESPONSIVE ENHANCEMENTS
    ========================================== */
 @media (max-width: 991.98px) {
+    html, body {
+        overflow-x: hidden;
+        max-width: 100%;
+    }
+    section {
+        overflow-x: clip;
+    }
     body {
-        padding-bottom: 65px; /* Prevent bottom mobile bar from overlapping footer content */
+        padding-bottom: 68px; /* Prevent bottom mobile bar from overlapping footer content */
+    }
+    .mobile-bottom-nav {
+        display: flex !important;
+    }
+    .table-responsive {
+        -webkit-overflow-scrolling: touch;
     }
     .carousel-img-wrap {
-        height: 440px;
+        height: 460px;
     }
-    .carousel-caption-custom h1 {
-        font-size: 2.2rem !important;
+    .carousel-caption-custom h1,
+    .carousel-caption-custom h2 {
+        font-size: 2.1rem !important;
     }
     .section-padding {
         padding: 55px 0 !important;
@@ -1716,15 +1749,31 @@ h3 { font-size: clamp(1.8rem, 3vw, 2.2rem); }
         padding-bottom: 75px !important;
     }
     .navbar-brand-custom img {
-        height: 55px !important;
+        height: 52px !important;
     }
     .carousel-img-wrap {
-        height: 360px;
+        height: 440px;
     }
-    .carousel-caption-custom h1 {
-        font-size: 1.5rem !important;
+    .carousel-caption-custom {
+        padding: 18px 10px 28px 10px;
+    }
+    .carousel-caption-custom h1,
+    .carousel-caption-custom h2 {
+        font-size: 1.55rem !important;
         margin-bottom: 10px !important;
-        line-height: 1.3 !important;
+        line-height: 1.28 !important;
+    }
+    .carousel-caption-custom .badge {
+        font-size: 0.68rem !important;
+        padding: 6px 12px !important;
+    }
+    .carousel-caption-custom .btn-lg {
+        padding: 8px 16px !important;
+        font-size: 0.84rem !important;
+    }
+    .card-corporate.p-4,
+    .card-corporate.p-5 {
+        padding: 1.15rem !important;
     }
     .carousel-caption-custom p {
         font-size: 0.85rem !important;

@@ -1,4 +1,7 @@
 <?php
+declare(strict_types=1);
+require_once dirname(__DIR__) . '/config.php';
+$adminUser = require_permission('inquiries');
 $adminActive = 'inquiries';
 $adminHeading = 'Inquiries, Volunteers, CSR & Newsletter';
 require_once __DIR__ . '/includes/layout_top.php';

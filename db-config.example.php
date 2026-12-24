@@ -8,8 +8,9 @@ if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) 
 }
 
 /**
- * Common Database Configuration File
- * Only update the 5 values below for your local or live hosting database.
+ * Example Database Configuration File.
+ * Copy this file to db-config.php and enter your server database credentials.
+ * db-config.php is ignored by Git so live credentials are never overwritten on push/pull.
  */
 return [
     'host' => $_ENV['DB_HOST'] ?? '127.0.0.1',

@@ -41,6 +41,7 @@ $sidebarGroups = [
     'Outreach & Hiring' => [
         ['key' => 'careers', 'perm' => 'career_applications', 'href' => 'careers.php', 'icon' => 'fa-briefcase', 'label' => 'Career Applications'],
         ['key' => 'volunteers', 'perm' => 'volunteers', 'href' => 'volunteers.php', 'icon' => 'fa-hands-helping', 'label' => 'Volunteers'],
+        ['key' => 'inquiries', 'perm' => 'inquiries', 'href' => 'inquiries.php', 'icon' => 'fa-envelope-open-text', 'label' => 'Inquiries & Newsletter'],
     ],
     'System & Security' => [
         ['key' => 'users', 'perm' => 'user_management', 'href' => 'users.php', 'icon' => 'fa-users-gear', 'label' => 'User Management'],

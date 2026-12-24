@@ -35,7 +35,7 @@ $careerGroup = ['career', 'volunteer', 'hr-administration', 'document-verificati
     <!-- AOS.js CSS -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css?v=2.0.1">
+    <link rel="stylesheet" href="css/style.css?v=2.0.3">
     <?php if (isset($extraHead)) echo $extraHead; ?>
 </head>
 <body class="<?php echo e($bodyClass ?? 'bg-canvas'); ?>">
@@ -93,9 +93,9 @@ $careerGroup = ['career', 'volunteer', 'hr-administration', 'document-verificati
         <div class="container-fluid px-3 px-lg-4">
             <a class="navbar-brand-custom" href="index.php">
                 <img src="images/logo.jpg" alt="Bhavika Welfare Foundation Logo" style="height: 68px; border-radius: 8px; box-shadow: var(--shadow-xs); border: 1px solid var(--border); background: var(--white); padding: 3px;">
-                <div class="d-none d-sm-flex flex-column lh-1">
-                    <span class="fw-extrabold" style="font-size: 1.08rem; color: var(--primary);">Bhavika Welfare Foundation</span>
-                    <small class="text-muted fw-semibold" style="font-size: 0.68rem; letter-spacing: 0.12em;"><?php echo e($siteTagline); ?></small>
+                <div class="d-flex flex-column lh-1">
+                    <span class="fw-extrabold brand-title-text" style="font-size: 1.08rem; color: var(--primary);">Bhavika Welfare<span class="d-none d-sm-inline"> Foundation</span></span>
+                    <small class="text-muted fw-semibold d-none d-sm-block" style="font-size: 0.68rem; letter-spacing: 0.12em;"><?php echo e($siteTagline); ?></small>
                 </div>
             </a>
 
