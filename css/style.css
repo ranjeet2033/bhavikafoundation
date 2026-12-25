@@ -222,6 +222,17 @@ h3 { font-size: clamp(1.8rem, 3vw, 2.2rem); }
     border-left: 1px solid #e2ece6;
     border-top: 1px solid #e2ece6;
     transform: rotate(45deg);
+    z-index: 2;
+}
+
+.dropdown-menu::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -16px;
+    height: 16px;
+    background: transparent;
 }
 
 .dropdown-menu .dropdown-item {
