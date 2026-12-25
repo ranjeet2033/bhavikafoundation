@@ -75,12 +75,17 @@ $extraHead = '
         .gallery-overlay {
             position: absolute;
             bottom: 0; left: 0; right: 0;
-            background: linear-gradient(to top, rgba(10, 46, 26, 0.92) 0%, rgba(10, 46, 26, 0.55) 65%, transparent 100%);
-            padding: 2rem 1.25rem 1.25rem;
+            background: linear-gradient(to top, rgba(6, 26, 16, 0.85) 0%, rgba(6, 26, 16, 0.35) 60%, transparent 100%);
+            padding: 1.6rem 1rem 0.8rem;
             color: white;
             opacity: 0;
             transition: opacity 0.3s ease;
             pointer-events: none;
+        }
+        .gallery-overlay h5 {
+            font-size: 0.95rem;
+            line-height: 1.25;
+            margin-bottom: 0;
         }
         .gallery-item:not(.is-sensitive-locked):hover .gallery-overlay {
             opacity: 1;
@@ -130,7 +135,16 @@ $extraHead = '
         @media (max-width: 768px) {
             .gallery-overlay {
                 opacity: 1 !important;
-                padding: 1.2rem 1rem 0.8rem !important;
+                padding: 1.1rem 0.65rem 0.5rem !important;
+            }
+            .gallery-overlay h5 {
+                font-size: 0.78rem !important;
+            }
+            .gallery-cat-badge {
+                font-size: 0.62rem;
+                top: 8px;
+                left: 8px;
+                padding: 0.2rem 0.5rem !important;
             }
         }
     </style>
@@ -139,7 +153,7 @@ require_once __DIR__ . '/includes/header.php';
 require_once __DIR__ . '/includes/components.php';
 ?>
 
-<?php render_page_header('Our Impact in Pictures', 'Photo <span class="text-gradient">Gallery</span>', 'A genuine visual record of our Haldwani center inauguration, Vriddha Ashram elderly care visits, and medical relief outreach.'); ?>
+<?php render_page_header('Fieldwork Photos', 'Photo <span class="text-gradient">Gallery</span>', 'Real moments from our community outreach.'); ?>
 
     <section class="section-padding bg-canvas position-relative">
         <div class="container">
@@ -189,8 +203,7 @@ require_once __DIR__ . '/includes/components.php';
                         <?php endif; ?>
 
                         <div class="gallery-overlay">
-                            <h5 class="fw-bold text-white mb-1"><?php echo e($item['title']); ?></h5>
-                            <p class="small mb-0 text-white-50"><?php echo e($item['caption']); ?></p>
+                            <h5 class="fw-bold text-white mb-0"><?php echo e($item['title']); ?></h5>
                         </div>
                     </div>
                 <?php endforeach; ?>
