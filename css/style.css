@@ -1793,22 +1793,26 @@ h3 { font-size: clamp(1.8rem, 3vw, 2.2rem); }
 
 @media (max-width: 767.98px) {
     #heroCarousel .carousel-item {
-        min-height: 430px;
+        min-height: auto;
         position: relative;
+        background: linear-gradient(180deg, #071E12 0%, #103F24 100%);
     }
     #heroCarousel .carousel-img-wrap {
-        position: absolute !important;
-        inset: 0 !important;
+        position: relative !important;
+        inset: auto !important;
         width: 100% !important;
-        height: 100% !important;
+        height: auto !important;
+        aspect-ratio: 3 / 2;
+        background-size: cover !important;
+        background-position: center top !important;
     }
     #heroCarousel .carousel-caption-custom {
         position: relative !important;
-        min-height: 430px;
-        padding: 36px 12px 54px 12px !important;
+        min-height: auto;
+        padding: 20px 12px 46px 12px !important;
     }
     #heroCarousel .carousel-indicators {
-        bottom: 12px;
+        bottom: 10px;
         margin-bottom: 0;
     }
 }
@@ -1822,10 +1826,14 @@ h3 { font-size: clamp(1.8rem, 3vw, 2.2rem); }
     }
     #heroCarousel .carousel-item,
     #heroCarousel .carousel-caption-custom {
-        min-height: 410px;
+        min-height: auto;
+    }
+    #heroCarousel .carousel-img-wrap {
+        aspect-ratio: 3 / 2;
+        height: auto !important;
     }
     #heroCarousel .carousel-caption-custom {
-        padding: 32px 10px 50px 10px !important;
+        padding: 18px 10px 44px 10px !important;
     }
     .carousel-caption-custom h1,
     .carousel-caption-custom h2 {

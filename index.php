@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['form_type'] ?? '') === 'ho
         </div>
         <div class="carousel-inner">
             <div class="carousel-item active">
-                <div class="carousel-img-wrap" style="background-image: linear-gradient(180deg, rgba(6, 26, 16, 0.48) 0%, rgba(10, 46, 26, 0.68) 100%), url('images/foundation_team_group.jpg'); background-position: center 25%;"></div>
+                <div class="carousel-img-wrap" style="background-image: linear-gradient(180deg, rgba(6, 26, 16, 0.42) 0%, rgba(10, 46, 26, 0.62) 100%), url('images/foundation_team_group.jpg'); background-position: center 12%;"></div>
                 <div class="carousel-caption-custom container">
                     <div class="row w-100 justify-content-center">
                         <div class="col-lg-10 col-xl-8 text-center" data-aos="fade-up">
@@ -90,7 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['form_type'] ?? '') === 'ho
             </div>
 
             <div class="carousel-item">
-                <div class="carousel-img-wrap" style="background-image: linear-gradient(180deg, rgba(6, 26, 16, 0.48) 0%, rgba(10, 46, 26, 0.68) 100%), url('images/foundation_ribbon_cutting.jpg'); background-position: center 20%;"></div>
+                <div class="carousel-img-wrap" style="background-image: linear-gradient(180deg, rgba(6, 26, 16, 0.42) 0%, rgba(10, 46, 26, 0.62) 100%), url('images/foundation_ribbon_cutting.jpg'); background-position: center 12%;"></div>
                 <div class="carousel-caption-custom container">
                     <div class="row w-100 justify-content-center">
                         <div class="col-lg-10 col-xl-8 text-center">
